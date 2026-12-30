@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mastery Check · Silicon Photonics, Chiplets &amp; AI Interconnects</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<style>
+  @font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--p2c-page); color: var(--p2c-ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.56; overflow-x: hidden; }
+  .s2s-wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 56px; }
+  .s2s-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-mute); }
+  .s2s-nav-brand { font-weight: 500; color: var(--p2c-esp); letter-spacing: 0.04em; }
+  .s2s-nav-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .s2s-nav a { color: var(--p2c-rust); text-decoration: none; font-weight: 500; }
+  .s2s-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .s2s-nav a.is-active { color: var(--p2c-esp); background: var(--p2c-tint); border: 1px solid var(--p2c-line); padding: 4px 10px; border-radius: 999px; }
+
+  .s2s-hero { padding: 24px 0 20px; border-bottom: 2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p2c-rust); font-weight: 500; }
+  .s2s-hero h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.8vw, 40px); line-height: 1.12; margin: 8px 0 10px; color: var(--p2c-esp); }
+  .s2s-sub { font-family: "Fraunces", Georgia, serif; font-size: 17.5px; color: var(--p2c-mute); margin: 0; max-width: 780px; line-height: 1.44; }
+
+  .quiz-shell { margin: 24px 0 28px; }
+  .quiz-progress-bar { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+  .quiz-progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--p2c-esp); }
+  .quiz-wall-pill { background: var(--p2c-sand); border: 1px solid var(--p2c-line); color: var(--p2c-esp); padding: 3px 10px; border-radius: 999px; font-size: 11px; }
+  .quiz-segs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .quiz-seg { height: 10px; border-radius: 999px; background: var(--p2c-sand); border: 1px solid var(--p2c-line); transition: background 0.2s ease, border-color 0.2s ease; }
+  .quiz-seg.is-current { background: var(--p2c-peach); border-color: var(--p2c-esp); }
+  .quiz-seg.is-right { background: var(--p2c-esp); border-color: var(--p2c-esp); }
+  .quiz-seg.is-wrong { background: var(--p2c-rust); border-color: var(--p2c-rust); }
+
+  .quiz-card { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 12px; padding: 24px 26px; }
+  .quiz-q-kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-rust); margin-bottom: 8px; }
+  .quiz-q-title { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 25px); line-height: 1.28; color: var(--p2c-esp); margin: 0 0 18px; }
+
+  .quiz-options { display: grid; gap: 10px; }
+  .quiz-opt { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; min-height: 52px; border-radius: 8px; border: 1.5px solid var(--p2c-line); background: var(--p2c-page); color: var(--p2c-ink); font-family: "Inter Tight", system-ui, sans-serif; font-size: 15px; line-height: 1.45; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--p2c-rust); background: var(--p2c-tint); }
+  .quiz-opt:focus-visible { outline: 2px solid var(--p2c-rust); outline-offset: 2px; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt-key { flex: 0 0 28px; height: 28px; border-radius: 6px; background: var(--p2c-sand); border: 1px solid var(--p2c-line); color: var(--p2c-esp); font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .quiz-opt-body { flex: 1 1 auto; min-width: 0; }
+  .quiz-opt-tag { display: inline-block; margin-left: 8px; font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; }
+
+  .quiz-opt.is-right-picked { background: var(--p2c-esp); border-color: var(--p2c-esp); color: var(--p2c-on-dark); }
+  .quiz-opt.is-right-picked .quiz-opt-key { background: var(--p2c-peach); border-color: var(--p2c-peach); color: var(--p2c-ink); }
+  .quiz-opt.is-right-reveal { background: var(--p2c-sand); border-color: var(--p2c-esp); color: var(--p2c-ink); }
+  .quiz-opt.is-right-reveal .quiz-opt-key { background: var(--p2c-esp); border-color: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-opt.is-right-reveal .quiz-opt-tag { background: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-opt.is-wrong-picked { background: var(--p2c-tint); border-color: var(--p2c-rust); color: var(--p2c-ink); }
+  .quiz-opt.is-wrong-picked .quiz-opt-key { background: var(--p2c-rust); border-color: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-opt.is-wrong-picked .quiz-opt-tag { background: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-opt.is-muted { opacity: 0.62; }
+
+  .quiz-feedback { margin-top: 20px; border-radius: 10px; padding: 18px 20px; border: 1px solid var(--p2c-line); border-left: 4px solid var(--p2c-esp); background: var(--p2c-sand); }
+  .quiz-feedback.is-wrong { border-color: var(--p2c-rust); border-left-width: 4px; background: var(--p2c-tint); }
+  .quiz-fb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .quiz-fb-pill { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; font-weight: 500; background: var(--p2c-esp); color: var(--p2c-peach); }
+  .quiz-feedback.is-wrong .quiz-fb-pill { background: var(--p2c-rust); color: var(--p2c-paper); }
+  .quiz-fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .quiz-fb-box { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 8px; padding: 12px 14px; }
+  .quiz-fb-box h3 { margin: 0 0 6px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .quiz-fb-box.is-wall h3 { color: var(--p2c-rust); }
+  .quiz-fb-box p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--p2c-ink); }
+
+  .quiz-fb-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--p2c-line); }
+  .quiz-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .s2s-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; min-height: 42px; border-radius: 6px; font-family: "JetBrains Mono", monospace; font-size: 12px; text-decoration: none; font-weight: 500; cursor: pointer; border: 1px solid transparent; }
+  .s2s-btn-primary { background: var(--p2c-rust); color: var(--p2c-paper); border-color: var(--p2c-rust); }
+  .s2s-btn-primary:hover { background: #813312; }
+  .s2s-btn-dark { background: var(--p2c-esp); color: var(--p2c-on-dark); border-color: var(--p2c-esp); }
+  .s2s-btn-dark:hover { background: var(--p2c-esp-2); }
+  .s2s-btn-outline { background: var(--p2c-paper); color: var(--p2c-esp); border-color: var(--p2c-line); }
+  .s2s-btn-outline:hover { border-color: var(--p2c-rust); color: var(--p2c-rust); }
+
+  .score-hero { background: var(--p2c-esp); color: var(--p2c-on-dark); border-radius: 12px; padding: 26px 28px; margin-bottom: 20px; border: 1px solid var(--p2c-esp-2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .score-hero .s2s-kicker { color: var(--p2c-peach); }
+  .score-hero h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(24px, 3.2vw, 32px); margin: 6px 0 8px; color: var(--p2c-on-dark); line-height: 1.18; }
+  .score-hero p { margin: 0; color: var(--p2c-on-dark-mute); font-size: 15px; max-width: 560px; }
+  .score-dial { background: var(--p2c-esp-2); border: 1px solid rgba(227, 185, 143, 0.35); border-radius: 10px; padding: 16px 22px; text-align: center; min-width: 150px; }
+  .score-dial .big { display: block; font-family: "Fraunces", Georgia, serif; font-size: 38px; line-height: 1.05; color: var(--p2c-peach); font-variant-numeric: tabular-nums; }
+  .score-dial small { display: block; margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-on-dark-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .wall-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .wall-panel { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 18px 20px; }
+  .wall-panel.is-revisit { border-top: 3px solid var(--p2c-rust); }
+  .wall-panel.is-strong { border-top: 3px solid var(--p2c-esp); }
+  .wall-panel h3 { margin: 0 0 12px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .wall-panel.is-revisit h3 { color: var(--p2c-rust); }
+  .wall-item { padding: 10px 12px; border-radius: 8px; background: var(--p2c-page); border: 1px solid var(--p2c-line); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .wall-item:last-child { margin-bottom: 0; }
+  .wall-item.is-weak { background: var(--p2c-tint); border-color: var(--p2c-rust); }
+  .wall-item b { font-size: 14px; color: var(--p2c-esp); font-weight: 500; }
+  .wall-item span { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-mute); white-space: nowrap; }
+  .wall-item.is-weak span { color: var(--p2c-rust); }
+
+  .review-list { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  .review-list h3 { margin: 0 0 12px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p2c-esp); }
+  .review-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid var(--p2c-line); font-size: 14px; }
+  .review-row:first-of-type { border-top: 0; padding-top: 0; }
+  .review-status { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .review-status.is-pass { background: var(--p2c-esp); color: var(--p2c-peach); }
+  .review-status.is-miss { background: var(--p2c-tint); color: var(--p2c-rust); border: 1px solid var(--p2c-rust); }
+  .review-row a { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-rust); text-decoration: none; font-weight: 500; }
+  .review-row a:hover { text-decoration: underline; }
+
+  .score-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .is-hidden { display: none; }
+
+  footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-mute); line-height: 1.55; }
+
+  @media (max-width: 760px) {
+    .s2s-wrap { padding: 18px 14px 40px; }
+    .quiz-card { padding: 18px 16px; }
+    .quiz-fb-grid { grid-template-columns: 1fr; }
+    .wall-grid { grid-template-columns: 1fr; }
+    .score-hero { padding: 20px 18px; }
+    .score-dial { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span class="s2s-nav-brand">SILICON PHOTONICS, CHIPLETS &amp; AI INTERCONNECTS</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html" class="is-active" aria-current="page">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY CHECK · 8 SCENARIOS</div>
+    <h1>Silicon Photonics, Chiplets &amp; AI Interconnects</h1>
+    <p class="s2s-sub">Test your instinct across eight real hardware scenarios covering silicon yield, chiplet bridges, copper fade, laser waveguides, co-packaged optics, and optical switches.</p>
+  </header>
+
+  <main class="quiz-shell" id="quizApp">
+    <section id="quizStage" aria-label="Active scenario question">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-meta">
+          <span id="progressLabel">Question 1 of 8</span>
+          <span class="quiz-wall-pill" id="wallLabel">Silicon Yield and Chiplet Bridges</span>
+        </div>
+        <div class="quiz-segs" id="progressSegs" aria-hidden="true"></div>
+      </div>
+
+      <article class="quiz-card">
+        <div class="quiz-q-kicker" id="chapterLabel">SCENARIO 01 · CHAPTER 02</div>
+        <h2 class="quiz-q-title" id="questionText"></h2>
+        <div class="quiz-options" id="optionsBox"></div>
+
+        <div class="quiz-feedback is-hidden" id="feedbackBox" role="region" aria-live="polite">
+          <div class="quiz-fb-head">
+            <span class="quiz-fb-pill" id="fbPill"></span>
+          </div>
+          <div class="quiz-fb-grid">
+            <div class="quiz-fb-box">
+              <h3>Why the right choice holds</h3>
+              <p id="fbRight"></p>
+            </div>
+            <div class="quiz-fb-box is-wall">
+              <h3>What wall the other choices hit</h3>
+              <p id="fbWall"></p>
+            </div>
+          </div>
+          <div class="quiz-fb-actions">
+            <div class="quiz-links">
+              <a class="s2s-btn s2s-btn-outline" id="chapterLink" href="whitepaper.html#sec-02">Read Chapter 02</a>
+              <a class="s2s-btn s2s-btn-outline" href="playground.html">Open Interactive Lab</a>
+            </div>
+            <button type="button" class="s2s-btn s2s-btn-dark" id="nextBtn">Next Question &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="scoreStage" class="is-hidden" aria-label="First-Principles Mastery Scorecard">
+      <div class="score-hero">
+        <div>
+          <div class="s2s-kicker">FIRST-PRINCIPLES MASTERY SCORECARD</div>
+          <h2 id="scoreTitle"></h2>
+          <p id="scoreSummary"></p>
+        </div>
+        <div class="score-dial">
+          <span class="big" id="scoreFraction">0 / 8</span>
+          <small id="scorePercent">0% mastery</small>
+        </div>
+      </div>
+
+      <div class="wall-grid">
+        <div class="wall-panel is-strong">
+          <h3>Strong Root Walls</h3>
+          <div id="strongWalls"></div>
+        </div>
+        <div class="wall-panel is-revisit">
+          <h3>Walls to Revisit</h3>
+          <div id="weakWalls"></div>
+        </div>
+      </div>
+
+      <div class="review-list">
+        <h3>Scenario-by-Scenario Review</h3>
+        <div id="reviewRows"></div>
+      </div>
+
+      <div class="score-actions">
+        <button type="button" class="s2s-btn s2s-btn-primary" id="retakeBtn">Retake Mastery Check</button>
+        <a class="s2s-btn s2s-btn-dark" href="playground.html">Test in Interactive Lab</a>
+        <a class="s2s-btn s2s-btn-outline" href="whitepaper.html">Read Full Whitepaper</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Quiet Source Tracking: review_status: "draft_awaiting_meaning_review" · claims_allowed: false · Pure-static local mastery check grounded directly in Chapters 02 through 09; zero tracking or backend.</footer>
+</div>
+
+<script>
+(function () {
+  const QUESTIONS = [
+    {
+      chapter: "02",
+      href: "whitepaper.html#sec-02",
+      wall: "Silicon Yield and Chiplet Bridges",
+      prompt: "An AI chip startup wants to double compute area by printing a single undivided silicon die right up to the factory scanner lens limit. Pilot wafer runs come back with steep wafer waste and almost no working parts. What physical wall did they hit?",
+      choices: [
+        "Silicon wafers melt whenever a single die exceeds four hundred square millimeters.",
+        "Scanner optics cap maximum single-die area near 858 square millimeters, and random wafer dust defects kill a far larger share of giant dies than small tiles.",
+        "Factory scanners can only print memory circuits, never math cores, on large glass masks.",
+        "Larger single dies automatically lose electrical contact with their copper package pins."
+      ],
+      answer: 1,
+      whyRight: "Lithography scanner lenses enforce a strict printing window near 858 square millimeters, and random microscopic defects land across every wafer. When a die covers a huge area, one speck of dust ruins the entire giant chip instead of one small tile.",
+      whyWrong: "Wafers do not melt from die area, and scanners print both math and memory. The real physical ceiling is scanner lens size combined with defect math across large silicon area."
+    },
+    {
+      chapter: "03",
+      href: "whitepaper.html#sec-03",
+      wall: "Silicon Yield and Chiplet Bridges",
+      prompt: "A design team splits their giant processor into four smaller tested chiplets to raise factory yield, then wires them across a standard plastic motherboard. Memory speed drops sharply and wire wattage jumps. What packaging shift restores giant-chip speed?",
+      choices: [
+        "Place the tested chiplets millimeters apart on a shared silicon interposer or embedded silicon bridge packed with dense microscopic bumps.",
+        "Spread the four chiplets further apart across the motherboard so air cools every wire.",
+        "Force all four chiplets to use the exact same expensive leading-edge factory process.",
+        "Replace the copper motherboard traces with thicker steel power bars."
+      ],
+      answer: 0,
+      whyRight: "Placing small healthy chiplets millimeters apart on a fine silicon carrier or embedded bridge packs thousands of ultra-short wires side by side, delivering massive connection density at tiny fractions of a picojoule per bit.",
+      whyWrong: "Spreading chiplets apart lengthens lossy board wires, and forcing one factory process wastes money on outside connection tiles. Only ultra-short dense silicon bridges make separate tiles act as one unified chip."
+    },
+    {
+      chapter: "04",
+      href: "whitepaper.html#sec-04",
+      wall: "Copper Fade and Laser Waveguides",
+      prompt: "Your data-center team upgrades rack cables from 50 gigabits per lane to 200 gigabits per lane using four-meter passive copper cords that worked fine before. Bit errors spike and receiver chips overheat. Why did the exact same copper length fail?",
+      choices: [
+        "Copper metal loses all electrical conductivity whenever data crosses 100 gigabits.",
+        "High-frequency current crowds onto the thin outer skin of copper and insulating plastic absorbs energy, smearing crisp pulses within two meters and forcing heavy receiver cleanup.",
+        "Four-meter copper cables reflect infrared light back into the sending processor.",
+        "Passive copper cords cannot carry digital ones and zeros in parallel across multiple lanes."
+      ],
+      answer: 1,
+      whyRight: "As signal speed climbs past 200 gigabits per lane, the skin effect pushes moving current into a razor-thin outer layer of copper while surrounding plastic absorbs high-frequency energy. Pulses blur within two meters, forcing hot digital cleanup circuits.",
+      whyWrong: "Copper still conducts electricity and carries parallel lanes fine over short inches, and copper does not carry infrared light. The reach wall comes from skin-effect resistance and plastic absorption rising steeply with speed."
+    },
+    {
+      chapter: "05",
+      href: "whitepaper.html#sec-05",
+      wall: "Copper Fade and Laser Waveguides",
+      prompt: "An engineer asks how an ordinary silicon chip can send high-speed optical bits down a glass fiber when pure silicon cannot emit laser light efficiently. How does a silicon photonics chip solve this?",
+      choices: [
+        "It heats silicon transistors until they glow bright visible white light into the fiber.",
+        "An external laser shines steady infrared light into etched silicon waveguides, where fast voltage modulators dim or pass the beam billions of times per second.",
+        "It paints microscopic copper mirrors over the entire wafer so electrical pulses bounce out as light.",
+        "It replaces the entire silicon wafer with solid diamond before printing any math circuits."
+      ],
+      answer: 1,
+      whyRight: "Pure silicon is transparent to infrared fiber light. Etched glass-lined silicon waveguides trap steady infrared light fed from an outside laser, and fast silicon ring or arm modulators switch that beam bright or dark billions of times per second.",
+      whyWrong: "Silicon is opaque to visible light and never relies on glowing hot transistors or solid diamond wafers. Separating steady external laser generation from on-chip silicon modulation lets standard chip factories build optical links."
+    },
+    {
+      chapter: "06",
+      href: "whitepaper.html#sec-06",
+      wall: "Co-Packaged Optics and Color Multiplexing",
+      prompt: "A network switch already uses fiber-optic cables between racks, yet its front-panel pluggable optical modules and switch drivers still burn hundreds of extra watts per box. Why does moving optical engines onto the chip package cut wattage by more than half?",
+      choices: [
+        "Co-packaged optical engines run without any electricity once bolted onto the package.",
+        "Shrinking the electrical wire from twenty centimeters of motherboard copper down to millimeters removes power-hungry electrical drivers and digital cleanup chips on every lane.",
+        "Front-panel pluggable modules use thicker glass fibers that block half of the light.",
+        "Moving optics onto the chip package eliminates the need for glass fibers between racks."
+      ],
+      answer: 1,
+      whyRight: "Traditional front-panel modules force 200-gigabit electrical signals to cross ten to thirty centimeters of lossy copper board traces before becoming light. Bolting optical engines millimeters from the switch die removes those long copper traces and extra cleanup chips.",
+      whyWrong: "Co-packaged engines still use electricity and glass fibers between racks, and front-panel glass fibers do not block light. The huge wattage drop comes directly from cutting out inches of lossy motherboard copper."
+    },
+    {
+      chapter: "07",
+      href: "whitepaper.html#sec-07",
+      wall: "Co-Packaged Optics and Color Multiplexing",
+      prompt: "A cluster runs out of front-panel connector space because every new optical lane demands its own separate glass strand. How can engineers multiply data capacity per glass fiber without adding thicker cable bundles?",
+      choices: [
+        "Twist sixteen copper wires around each glass strand to double carrying capacity.",
+        "Send multiple distinct infrared wavelengths down the same glass fiber at once using tuned silicon rings to combine colors on send and peel each color off on receive.",
+        "Double the glass fiber diameter so electrical pulses can travel beside the laser beam.",
+        "Fire all data streams on the exact same infrared color at higher brightness."
+      ],
+      answer: 1,
+      whyRight: "Different infrared wavelengths pass through the same hair-thin glass core simultaneously without interfering. Tuned silicon rings stamp separate bit streams onto distinct light colors, merge them into one strand, and filter each color cleanly at the receiver.",
+      whyWrong: "Firing multiple streams on one color scrambles the bits, and glass fiber carries light rather than electrical pulses. Multi-color wavelength multiplexing multiplies capacity per strand without adding bulky connectors."
+    },
+    {
+      chapter: "08",
+      href: "whitepaper.html#sec-08",
+      wall: "Laser Heat Drift and Optical Switches",
+      prompt: "A hardware team proposes gluing semiconductor laser diodes directly beside a 95-degree Celsius AI processor inside the main package so the whole link sits in one sealed module. Why do real co-packaged systems reject this layout?",
+      choices: [
+        "Lasers cannot shine infrared light into silicon waveguides unless the light travels through open air first.",
+        "Heat rapidly raises laser current draw and slashes laser lifespan, and sealing failure-prone lasers inside a processor package risks scrapping the entire chip when one laser dims.",
+        "Silicon modulators stop working if the processor package stays below 120 degrees Celsius.",
+        "External front-panel laser modules are forbidden by optical industry standards."
+      ],
+      answer: 1,
+      whyRight: "Semiconductor lasers lose efficiency and wear out rapidly near ninety-degree processors, making them the most failure-prone optical part. Housing lasers in cool, swappable front-panel cartridges protects lifespan and lets technicians replace a dim laser in seconds.",
+      whyWrong: "Light feeds cleanly over fiber without open air, silicon modulators tolerate package warmth, and industry standards explicitly mandate external pluggable laser sources. Keeping hot compute chips separate from heat-sensitive lasers protects both power and serviceability."
+    },
+    {
+      chapter: "09",
+      href: "whitepaper.html#sec-09",
+      wall: "Laser Heat Drift and Optical Switches",
+      prompt: "An AI data center wants to cut megawatts spent converting light to electricity and back at every top-level cluster switch hop, while keeping fast packet routing inside each rack. Where does an optical circuit switch fit best?",
+      choices: [
+        "Replace every microsecond packet switch inside each server because tilting mirrors inspect individual packet headers faster than silicon.",
+        "Steer raw light beams directly between fibers at the cluster level to rewire whole rack links in milliseconds without burning electrical switch wattage, complementing fast electrical rack switches.",
+        "Convert incoming fiber light into copper cables before steering beams across the room.",
+        "Run optical circuit switches only at low speeds because tilting mirrors break above 100 gigabits."
+      ],
+      answer: 1,
+      whyRight: "Optical circuit switches steer raw light beams with microscopic mirrors without inspecting individual bits or converting to electricity. They work at any future line speed and rewire whole racks around failures in milliseconds, while fast electrical switches handle microsecond packets inside each rack.",
+      whyWrong: "Optical mirror switches never read packet headers and switch in milliseconds rather than microseconds, so they complement rather than replace every packet switch. Because they steer raw light, they do not break at higher line speeds."
+    }
+  ];
+
+  const LETTERS = ["A", "B", "C", "D"];
+  let idx = 0;
+  let results = [];
+
+  const quizStage = document.getElementById("quizStage");
+  const scoreStage = document.getElementById("scoreStage");
+  const progressLabel = document.getElementById("progressLabel");
+  const wallLabel = document.getElementById("wallLabel");
+  const progressSegs = document.getElementById("progressSegs");
+  const chapterLabel = document.getElementById("chapterLabel");
+  const questionText = document.getElementById("questionText");
+  const optionsBox = document.getElementById("optionsBox");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const fbPill = document.getElementById("fbPill");
+  const fbRight = document.getElementById("fbRight");
+  const fbWall = document.getElementById("fbWall");
+  const chapterLink = document.getElementById("chapterLink");
+  const nextBtn = document.getElementById("nextBtn");
+
+  function renderSegments() {
+    progressSegs.innerHTML = "";
+    for (let i = 0; i < QUESTIONS.length; i += 1) {
+      const seg = document.createElement("div");
+      seg.className = "quiz-seg";
+      if (results[i]) {
+        seg.classList.add(results[i].isRight ? "is-right" : "is-wrong");
+      } else if (i === idx) {
+        seg.classList.add("is-current");
+      }
+      progressSegs.appendChild(seg);
+    }
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[idx];
+    progressLabel.textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
+    wallLabel.textContent = q.wall;
+    renderSegments();
+    chapterLabel.textContent = "SCENARIO 0" + (idx + 1) + " · CHAPTER " + q.chapter;
+    questionText.textContent = q.prompt;
+
+    feedbackBox.classList.add("is-hidden");
+    feedbackBox.classList.remove("is-wrong");
+    optionsBox.innerHTML = "";
+
+    q.choices.forEach(function (text, optIdx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.setAttribute("data-opt", String(optIdx));
+      btn.innerHTML =
+        '<span class="quiz-opt-key">' + LETTERS[optIdx] + '</span>' +
+        '<span class="quiz-opt-body">' + text + '</span>';
+      btn.addEventListener("click", function () { handlePick(optIdx); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function handlePick(picked) {
+    const q = QUESTIONS[idx];
+    const isRight = picked === q.answer;
+    results[idx] = { picked: picked, isRight: isRight, q: q };
+    renderSegments();
+
+    const buttons = optionsBox.querySelectorAll(".quiz-opt");
+    buttons.forEach(function (btn, i) {
+      btn.disabled = true;
+      const body = btn.querySelector(".quiz-opt-body");
+      if (i === picked && isRight) {
+        btn.classList.add("is-right-picked");
+      } else if (i === picked && !isRight) {
+        btn.classList.add("is-wrong-picked");
+        body.insertAdjacentHTML("beforeend", '<span class="quiz-opt-tag">Your pick</span>');
+      } else if (i === q.answer && !isRight) {
+        btn.classList.add("is-right-reveal");
+        body.insertAdjacentHTML("beforeend", '<span class="quiz-opt-tag">Right answer</span>');
+      } else {
+        btn.classList.add("is-muted");
+      }
+    });
+
+    feedbackBox.classList.remove("is-hidden");
+    feedbackBox.classList.toggle("is-wrong", !isRight);
+    fbPill.textContent = isRight ? "RIGHT · FIRST PRINCIPLES HOLD" : "HIT A WALL · SEE WHY";
+    fbRight.textContent = q.whyRight;
+    fbWall.textContent = q.whyWrong;
+    chapterLink.href = q.href;
+    chapterLink.textContent = "Read Chapter " + q.chapter;
+    nextBtn.textContent = idx === QUESTIONS.length - 1 ? "View Mastery Scorecard →" : "Next Question →";
+  }
+
+  function renderScorecard() {
+    quizStage.classList.add("is-hidden");
+    scoreStage.classList.remove("is-hidden");
+
+    const rightCount = results.filter(function (r) { return r && r.isRight; }).length;
+    const pct = Math.round((rightCount / QUESTIONS.length) * 100);
+    document.getElementById("scoreFraction").textContent = rightCount + " / " + QUESTIONS.length;
+    document.getElementById("scorePercent").textContent = pct + "% mastery";
+
+    const titleEl = document.getElementById("scoreTitle");
+    const sumEl = document.getElementById("scoreSummary");
+    if (rightCount === QUESTIONS.length) {
+      titleEl.textContent = "Full First-Principles Mastery";
+      sumEl.textContent = "Every root wall held across silicon yield, copper fade, co-packaged laser links, and cluster-scale optical switches.";
+    } else if (rightCount >= 6) {
+      titleEl.textContent = "Strong Grounding — Review Missed Walls";
+      sumEl.textContent = "You spotted most physical walls cleanly. Revisit the highlighted chapters below to lock in the rest.";
+    } else if (rightCount >= 4) {
+      titleEl.textContent = "Halfway There — Revisit Core Walls";
+      sumEl.textContent = "Several wire-loss and thermal traps caught you. Walk the linked chapters and test the sliders in the Interactive Lab.";
+    } else {
+      titleEl.textContent = "Fresh Start — Walk the Chapters First";
+      sumEl.textContent = "Copper reach, silicon yield, and laser heat physics surprise most teams at first. Read the linked chapters, then retake this check.";
+    }
+
+    const wallMap = {};
+    results.forEach(function (r) {
+      if (!wallMap[r.q.wall]) wallMap[r.q.wall] = { name: r.q.wall, right: 0, total: 0 };
+      wallMap[r.q.wall].total += 1;
+      if (r.isRight) wallMap[r.q.wall].right += 1;
+    });
+
+    const strongBox = document.getElementById("strongWalls");
+    const weakBox = document.getElementById("weakWalls");
+    strongBox.innerHTML = "";
+    weakBox.innerHTML = "";
+
+    Object.keys(wallMap).forEach(function (key) {
+      const w = wallMap[key];
+      const item = document.createElement("div");
+      if (w.right === w.total) {
+        item.className = "wall-item";
+        item.innerHTML = "<b>" + w.name + "</b><span>" + w.right + " / " + w.total + " held</span>";
+        strongBox.appendChild(item);
+      } else {
+        item.className = "wall-item is-weak";
+        item.innerHTML = "<b>" + w.name + "</b><span>" + w.right + " / " + w.total + " held</span>";
+        weakBox.appendChild(item);
+      }
+    });
+
+    if (!strongBox.children.length) {
+      strongBox.innerHTML = '<div class="wall-item"><b>No root wall cleared fully yet</b><span>0 fully held</span></div>';
+    }
+    if (!weakBox.children.length) {
+      weakBox.innerHTML = '<div class="wall-item"><b>None — every root wall held cleanly</b><span>All clear</span></div>';
+    }
+
+    const reviewRows = document.getElementById("reviewRows");
+    reviewRows.innerHTML = "";
+    results.forEach(function (r, i) {
+      const row = document.createElement("div");
+      row.className = "review-row";
+      row.innerHTML =
+        '<div><span class="review-status ' + (r.isRight ? "is-pass" : "is-miss") + '">' +
+        (r.isRight ? "HELD" : "REVISIT") +
+        '</span> <strong>Q' + (i + 1) + ':</strong> ' + r.q.wall + '</div>' +
+        '<a href="' + r.q.href + '">Chapter ' + r.q.chapter + ' &rarr;</a>';
+      reviewRows.appendChild(row);
+    });
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (idx < QUESTIONS.length - 1) {
+      idx += 1;
+      renderQuestion();
+    } else {
+      renderScorecard();
+    }
+  });
+
+  document.getElementById("retakeBtn").addEventListener("click", function () {
+    idx = 0;
+    results = [];
+    scoreStage.classList.add("is-hidden");
+    quizStage.classList.remove("is-hidden");
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>

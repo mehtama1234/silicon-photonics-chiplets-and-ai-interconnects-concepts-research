@@ -1,0 +1,23 @@
+{
+  "course_slug": "silicon-photonics-chiplets",
+  "title": "Silicon Photonics, Chiplets & AI Interconnects from First Principles",
+  "sources": [
+    {
+      "file": "photonics-chiplets-interconnects-digest.md",
+      "sha256": "34eabf2f694a2c70410a082e836ecab4624e9d2605fdb486565f506312278755",
+      "bytes": 5523,
+      "pillars": 4,
+      "verified_references": 8,
+      "anchors": [
+        "Mark Horowitz, Computing's Energy Problem (and what we can do about it), IEEE ISSCC 2014",
+        "David A. B. Miller, Attojoule Optoelectronics for Low-Energy Information Processing and Communications, IEEE Journal of Lightwave Technology, 2017",
+        "Universal Chiplet Interconnect Express (UCIe) Specification (https://www.uciexpress.org/)",
+        "Optical Internetworking Forum (OIF) 3.2T Co-Packaged Optics (CPO) Framework (https://www.oiforum.com/)",
+        "TSMC CoWoS & 3DFabric Advanced Chiplet Packaging Technical Overview",
+        "NVIDIA NVLink, NVSwitch & Spectrum-X Silicon Photonics Architecture",
+        "Broadcom Bailly 51.2-Tbps Co-Packaged Optical Switch Brief",
+        "Ayar Labs TeraPHY In-Package Optical I/O Architecture"
+      ]
+    }
+  ]
+}

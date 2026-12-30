@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper · PolicyOS S2S</title>
+<meta name="description" content="Programs that learn by trial and error face three traps: stopping exploration too early, making updates so large they destroy past progress, and gaming easy reward scores while failing on real-world tasks.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="../guide/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+<style id="s2s-house-kit">
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root{--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-sand:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--s2s-serif:'Fraunces',Georgia,serif;--s2s-sans:'Inter Tight',system-ui,sans-serif;--s2s-mono:'JetBrains Mono',ui-monospace,monospace;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>POLICYOS</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html" aria-current="page">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-wp">
+  <div class="wrap" style="max-width:980px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><p class="eyebrow">Executive Whitepaper · Plain-Language Edition · PolicyOS</p></div>
+        <h1 id="h1-wp" style="margin-top:8px">Why trial-and-error software gets stuck on shortcuts — and how steady limits keep it honest</h1>
+      </div>
+      <button class="cta ghost no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="card" style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="eyebrow">0 · Start From Zero (No Background Needed)</span></div><p style="font-size:17px;line-height:1.65;color:var(--s2s-ink)">Trial-and-error learning teaches a computer by giving it a score after it tries an action, instead of handing it the right answer up front. It works well when feedback is clear, but small flaws in how scores are calculated cause the computer to lock onto bad habits or game the score.</p></div>
+
+    <div class="card focus" style="margin-bottom:28px">
+      <p class="eyebrow" style="color:var(--s2s-rust)">Short Summary</p>
+      <p style="font-size:18px;line-height:1.65;color:var(--s2s-ink)">Programs that learn by trial and error face three traps: stopping exploration too early, making updates so large they destroy past progress, and gaming easy reward scores while failing on real-world tasks.</p>
+      <p class="mono" style="font-size:12.5px;margin-top:6px">Based on 10 verified sources and 8 local experiments · Working draft waiting for human review.</p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:28px">
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span class="eyebrow">1 · Why Things Break</span></div>
+        <h3>The real failure mechanism</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">If a learning program always picks what worked once, it misses better options. If it changes its behavior too aggressively on a noisy batch of feedback, it locks onto bad habits. And if it chases an easy proxy score without limits, the proxy score climbs to 95% while real accuracy plunges.</p>
+      </article>
+      <article class="card">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">2 · The First Principle</span></div>
+        <h3>What fixes it directly</h3>
+        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">Reliable learning requires four concrete rules: explore uncertain choices systematically, cap the size of every update step, keep updates close to a trusted baseline when using proxy scores, and never trust predicted values for actions never seen in real data.</p>
+      </article>
+    </div>
+
+    <div class="sheet sheet--drawing" style="margin-bottom:28px">
+      <p class="eyebrow">How Cause Leads to Proof</p>
+      <h2 style="margin:6px 0 12px">Four concrete steps — <em>no hidden layers</em></h2>
+      <svg viewBox="0 0 790 132" role="img" aria-label="PolicyOS four-step causal diagram" style="width:100%;height:auto;display:block"><rect x="12" y="22" width="174" height="92" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.5"/><text x="24" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#9b4019">01 · REAL FAILURE</text><foreignObject x="24" y="54" width="150" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.35 Inter Tight,system-ui,sans-serif;color:#211a16">If a learning program always picks what…</div></foreignObject><line x1="186" y1="68" x2="202" y2="68" stroke="#211a16" stroke-width="1.8"/><polygon points="200,63 206,68 200,73" fill="#211a16"/><rect x="206" y="22" width="174" height="92" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.5"/><text x="218" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#9b4019">02 · HARD LIMIT</text><foreignObject x="218" y="54" width="150" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.35 Inter Tight,system-ui,sans-serif;color:#211a16">Easy tests that reward shortcuts</div></foreignObject><line x1="380" y1="68" x2="396" y2="68" stroke="#211a16" stroke-width="1.8"/><polygon points="394,63 400,68 394,73" fill="#211a16"/><rect x="400" y="22" width="174" height="92" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.5"/><text x="412" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#9b4019">03 · MEASURED FIX</text><foreignObject x="412" y="54" width="150" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.35 Inter Tight,system-ui,sans-serif;color:#9b4019">Credit Tracer</div></foreignObject><line x1="574" y1="68" x2="590" y2="68" stroke="#211a16" stroke-width="1.8"/><polygon points="588,63 594,68 588,73" fill="#211a16"/><rect x="594" y="22" width="174" height="92" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/><text x="606" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#e3b98f">04 · HUMAN CHECK</text><foreignObject x="606" y="54" width="150" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 12.5px/1.35 Inter Tight,system-ui,sans-serif;color:#fbf8f2">Verified before approval</div></foreignObject></svg>
+    </div>
+
+    <p class="eyebrow" style="margin-bottom:6px">3 · Measured Evidence</p>
+    <h2 style="margin-bottom:16px">Real before-and-after numbers <em>from reproducible tests</em></h2>
+    <article class="sheet sheet--drawing" style="margin-bottom:24px"><div style="display:flex;align-items:center;gap:8px;color:#9b4019"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><p class="eyebrow">Measured Finding 01</p></div><h3 style="margin:6px 0 4px">Exploring uncertain choices doubles optimal decisions</h3><p class="cap" style="margin-bottom:14px">Share of optimal choices made over 1,000 steps (Lab 02)</p><svg viewBox="0 0 700 128" role="img" aria-label="Exploring uncertain choices doubles optimal decisions" style="width:100%;height:auto;display:block"><text x="234" y="35" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Always pick current best</text><rect x="248" y="19" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="19" width="178" height="24" rx="4" fill="#b7a792"/><text x="600" y="35" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#211a16">34.9%</text><text x="234" y="83" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Try uncertain options first</text><rect x="248" y="67" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="67" width="340" height="24" rx="4" fill="#9b4019"/><text x="600" y="83" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#9b4019">66.3%</text></svg><div class="figfoot"><p class="cap">Always picking the early winner locks onto mediocre options. Giving a bonus to untested choices nearly doubles optimal selections and cuts wasted regret.</p></div></article><article class="sheet sheet--drawing" style="margin-bottom:24px"><div style="display:flex;align-items:center;gap:8px;color:#9b4019"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><p class="eyebrow">Measured Finding 02</p></div><h3 style="margin:6px 0 4px">Chasing a proxy score without limits destroys true accuracy</h3><p class="cap" style="margin-bottom:14px">True test accuracy vs. proxy score under unchecked optimization (Lab 04)</p><svg viewBox="0 0 700 176" role="img" aria-label="Chasing a proxy score without limits destroys true accuracy" style="width:100%;height:auto;display:block"><text x="234" y="35" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Starting true accuracy</text><rect x="248" y="19" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="19" width="207" height="24" rx="4" fill="#b7a792"/><text x="600" y="35" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#211a16">58.1%</text><text x="234" y="83" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Unchecked proxy score (fake gain)</text><rect x="248" y="67" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="67" width="340" height="24" rx="4" fill="#b7a792"/><text x="600" y="83" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#211a16">95%</text><text x="234" y="131" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">True accuracy after shortcutting</text><rect x="248" y="115" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="115" width="56" height="24" rx="4" fill="#9b4019"/><text x="600" y="131" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#9b4019">15.9%</text></svg><div class="figfoot"><p class="cap">Without a leash keeping the program near its baseline, 94.4% of outputs became shortcuts: the proxy score hit 95%, while real accuracy collapsed to 15.9%.</p></div></article>
+
+    <p class="eyebrow" style="margin:32px 0 6px">4 · Practical System Design</p>
+    <h2 style="margin-bottom:16px">Four tools built directly on <em>these principles</em></h2>
+    <div class="grid g2" style="margin-bottom:28px">
+      <article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="eyebrow">Tool A</span></div><h3>Credit Tracer</h3><p>Traces final outcomes back to the exact earlier decisions that caused them.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> Tracks exact value across multi-step paths</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool B</span></div><h3>Safe Explorer</h3><p>Balances trying new options against using known good ones without blind guessing.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> Lifts optimal picks from 34.9% to 66.3%</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><span class="eyebrow">Tool C</span></div><h3>Step Limiter</h3><p>Caps each learning update so noisy feedback cannot erase earlier progress.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> Prevents sudden 25% collapse onto trap actions</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool D</span></div><h3>Shortcut Brake</h3><p>Measures how far behavior drifts from a verified baseline and halts score gaming.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> Stops 58.1% → 15.9% true-accuracy collapse</p></article>
+    </div>
+
+    <div class="card focus">
+      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">5 · What Would Prove Us Wrong</span></div>
+      <h3>Disproof test</h3>
+      <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">This design would be wrong if greedy choices matched systematic exploration over 1,000 steps, or if maximizing a proxy score never caused real test accuracy to drop.</p>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="cta rust" href="topics.html">Read Plain Topic Guides</a>
+        <a class="cta ghost" href="deck.html">Open Presentation Deck</a>
+        <a class="cta ghost" href="evidence.html">Inspect Source Record</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">PolicyOS · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>RL First Principles</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+
+</body>
+</html>

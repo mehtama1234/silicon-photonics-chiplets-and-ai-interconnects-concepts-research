@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Interactive Lab · Copper Attenuation Wall vs. Co-Packaged Laser Link Simulator</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<style>
+  @font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--p2c-page); color: var(--p2c-ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.56; overflow-x: hidden; }
+  .s2s-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; }
+  .s2s-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--p2c-mute); }
+  .s2s-nav-brand { font-weight: 500; color: var(--p2c-esp); letter-spacing: 0.04em; }
+  .s2s-nav-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .s2s-nav a { color: var(--p2c-rust); text-decoration: none; font-weight: 500; }
+  .s2s-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .s2s-nav a.is-active { color: var(--p2c-esp); background: var(--p2c-tint); border: 1px solid var(--p2c-line); padding: 4px 10px; border-radius: 999px; }
+
+  .s2s-hero { padding: 24px 0 20px; border-bottom: 2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p2c-rust); font-weight: 500; }
+  .s2s-hero h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.8vw, 40px); line-height: 1.12; margin: 8px 0 10px; color: var(--p2c-esp); }
+  .s2s-sub { font-family: "Fraunces", Georgia, serif; font-size: 17.5px; color: var(--p2c-mute); margin: 0; max-width: 800px; line-height: 1.44; }
+
+  .lab-shell { display: grid; grid-template-columns: 336px minmax(0, 1fr); gap: 20px; margin: 24px 0; align-items: start; }
+  .lab-panel { background: var(--p2c-paper); border: 1px solid var(--p2c-line); border-radius: 10px; padding: 20px; min-width: 0; }
+  .lab-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .lab-btn { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 500; padding: 10px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--p2c-line); transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; min-height: 42px; }
+  .lab-btn-fail { background: var(--p2c-tint); color: var(--p2c-rust); border-color: var(--p2c-rust); }
+  .lab-btn-fail:hover { background: var(--p2c-rust); color: var(--p2c-paper); }
+  .lab-btn-safe { background: var(--p2c-esp); color: var(--p2c-on-dark); border-color: var(--p2c-esp); }
+  .lab-btn-safe:hover { background: var(--p2c-esp-2); }
+
+  .ctrl-group { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--p2c-sand); }
+  .ctrl-group:last-of-type { margin-bottom: 14px; padding-bottom: 0; border-bottom: 0; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .ctrl-head label { font-size: 13.5px; font-weight: 500; color: var(--p2c-esp); }
+  .ctrl-val { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; color: var(--p2c-rust); background: var(--p2c-sand); padding: 2px 7px; border-radius: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ctrl-hint { font-size: 12px; color: var(--p2c-mute); margin: 5px 0 0; line-height: 1.42; }
+  input[type="range"] { width: 100%; accent-color: #9b4019; cursor: pointer; height: 24px; margin: 0; }
+
+  .diag-box { margin-top: 14px; padding: 14px 15px; border-radius: 8px; border: 1px solid var(--p2c-line); border-left: 4px solid var(--p2c-esp); background: var(--p2c-sand); font-size: 13.2px; line-height: 1.48; }
+  .diag-box.is-danger { border-left-color: var(--p2c-rust); background: var(--p2c-tint); }
+  .diag-box strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; color: var(--p2c-esp); }
+  .diag-box.is-danger strong { color: var(--p2c-rust); }
+  .diag-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .diag-links a { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; color: var(--p2c-rust); background: var(--p2c-paper); border: 1px solid var(--p2c-line); padding: 4px 8px; border-radius: 5px; text-decoration: none; }
+  .diag-links a:hover { border-color: var(--p2c-rust); text-decoration: underline; text-underline-offset: 2px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi-card { background: var(--p2c-sand); border: 1px solid var(--p2c-line); border-radius: 8px; padding: 12px; min-width: 0; }
+  .kpi-card.is-hot { background: var(--p2c-tint); border-color: var(--p2c-rust); }
+  .kpi-lbl { font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--p2c-mute); display: block; }
+  .kpi-num { font-family: "Fraunces", Georgia, serif; font-size: 21px; line-height: 1.18; color: var(--p2c-esp); display: block; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-card.is-hot .kpi-num { color: var(--p2c-rust); }
+  .kpi-sub { font-size: 11.5px; color: var(--p2c-mute); display: block; line-height: 1.35; }
+
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-ink); }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-solid { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: #3a2e26; }
+  .leg-dash-rust { display: inline-block; width: 18px; height: 0; border-top: 2.5px dashed #9b4019; }
+  .leg-dash-mid { display: inline-block; width: 18px; height: 0; border-top: 2px dashed #8f7d69; }
+  .svg-stage { width: 100%; height: auto; display: block; background: var(--p2c-page); border: 1px solid var(--p2c-line); border-radius: 8px; }
+  .chart-cap { font-size: 12.5px; color: var(--p2c-mute); margin: 10px 0 0; line-height: 1.48; }
+
+  .s2s-act-band { background: var(--p2c-esp); color: var(--p2c-on-dark); border-radius: 10px; padding: 22px 24px; margin: 22px 0; border: 1px solid var(--p2c-esp-2); }
+  .s2s-act-band .s2s-kicker { color: var(--p2c-peach); }
+  .s2s-act-band h2 { font-family: "Fraunces", Georgia, serif; color: var(--p2c-on-dark); margin: 6px 0 12px; font-size: 22px; font-weight: 400; line-height: 1.25; }
+  .s2s-act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .s2s-act-tile { background: var(--p2c-esp-2); border: 1px solid rgba(227, 185, 143, 0.3); border-radius: 8px; padding: 14px 16px; }
+  .s2s-act-tile .big { font-family: "Fraunces", Georgia, serif; font-size: 18px; color: var(--p2c-peach); line-height: 1.2; display: block; margin-bottom: 6px; }
+  .s2s-act-tile small { display: block; font-size: 13px; color: var(--p2c-on-dark-mute); line-height: 1.44; }
+
+  footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--p2c-line); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p2c-mute); line-height: 1.55; }
+
+  @media (max-width: 960px) {
+    .lab-shell { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .s2s-wrap { padding: 18px 14px 40px; }
+    .lab-panel { padding: 16px; }
+    .kpi-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span class="s2s-nav-brand">SILICON PHOTONICS, CHIPLETS &amp; AI INTERCONNECTS</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html" class="is-active" aria-current="page">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">INTERACTIVE FIRST-PRINCIPLES LAB</div>
+    <h1>Copper Attenuation Wall vs. Co-Packaged Laser Link Simulator</h1>
+    <p class="s2s-sub">Drag link distance, lane speed, and optical thermal lock to see why copper signals fade within two meters while co-packaged silicon photonics stays flat across whole server rows.</p>
+  </header>
+
+  <main class="lab-shell">
+    <section class="lab-panel" aria-label="Simulator controls">
+      <div class="lab-presets">
+        <button type="button" class="lab-btn lab-btn-fail" id="btnFail">Show Failure Mode</button>
+        <button type="button" class="lab-btn lab-btn-safe" id="btnSafe">Show Safe Fix</button>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-head">
+          <label for="slDist">Link Distance (0.1–10.0 meters)</label>
+          <span class="ctrl-val" id="valDist">3.5 m</span>
+        </div>
+        <input type="range" id="slDist" min="0.1" max="10.0" step="0.1" value="3.5"/>
+        <p class="ctrl-hint">Short inches stay inside one rack; multi-meter runs cross aisles and hit copper skin-effect loss.</p>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-head">
+          <label for="slRate">Lane Signal Rate (50–400 Gbps)</label>
+          <span class="ctrl-val" id="valRate">200 Gbps</span>
+        </div>
+        <input type="range" id="slRate" min="50" max="400" step="25" value="200"/>
+        <p class="ctrl-hint">Faster switching crowds current onto the thin outer skin of copper, forcing extra cleanup chips.</p>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-head">
+          <label for="slLock">Laser Thermal Drift &amp; Optical Packaging</label>
+          <span class="ctrl-val" id="valLock">85% lock</span>
+        </div>
+        <input type="range" id="slLock" min="0" max="100" step="5" value="85"/>
+        <p class="ctrl-hint">0% represents front-panel board copper plus hot uncooled lasers; 100% represents co-packaged engines with cool external lasers locked to target rings.</p>
+      </div>
+
+      <div class="diag-box" id="diagBox" aria-live="polite">
+        <strong id="diagTitle">Optical Link Holds Cleanly</strong>
+        <span id="diagText">At 3.5 meters and 200 gigabits per lane, copper burns extra power in digital cleanup chips while co-packaged silicon photonics holds low energy per bit.</span>
+        <div class="diag-links">
+          <a href="whitepaper.html#sec-04">Ch. 04 Copper Fade</a>
+          <a href="whitepaper.html#sec-06">Ch. 06 Co-Packaged Optics</a>
+          <a href="whitepaper.html#sec-08">Ch. 08 Laser Heat</a>
+          <a href="quiz.html">Take Mastery Check</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" aria-label="Live energy per bit comparison chart">
+      <div class="kpi-row">
+        <div class="kpi-card" id="kpiOptCard">
+          <span class="kpi-lbl">Optical Energy/Bit</span>
+          <span class="kpi-num" id="kpiOpt">5.9 pJ/b</span>
+          <span class="kpi-sub" id="kpiOptSub">Co-packaged lock 85%</span>
+        </div>
+        <div class="kpi-card" id="kpiCuCard">
+          <span class="kpi-lbl">Copper Energy/Bit</span>
+          <span class="kpi-num" id="kpiCu">24.2 pJ/b</span>
+          <span class="kpi-sub" id="kpiCuSub">2 retimer hops needed</span>
+        </div>
+        <div class="kpi-card" id="kpiSaveCard">
+          <span class="kpi-lbl">Wattage Saved</span>
+          <span class="kpi-num" id="kpiSave">183 W</span>
+          <span class="kpi-sub" id="kpiSaveSub">Per 10-terabit rack link</span>
+        </div>
+        <div class="kpi-card" id="kpiStatCard">
+          <span class="kpi-lbl">Link Status</span>
+          <span class="kpi-num" id="kpiStat">Optics Win</span>
+          <span class="kpi-sub" id="kpiStatSub">Past copper reach wall</span>
+        </div>
+      </div>
+
+      <div class="chart-legend" aria-hidden="true">
+        <span><i class="leg-solid"></i>Co-Packaged Silicon Photonics (espresso)</span>
+        <span><i class="leg-dash-rust"></i>Copper Wire + Retimers (rust dashed)</span>
+        <span><i class="leg-dash-mid"></i>Active Link Distance</span>
+      </div>
+
+      <svg class="svg-stage" id="simSvg" viewBox="0 0 640 280" role="img" aria-label="Interactive chart plotting energy per bit in picojoules per bit across link distance from 0.1 to 10 meters for Co-Packaged Silicon Photonics versus Copper Wire plus Retimers">
+        <!-- Chart title -->
+        <text x="68" y="20" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3a2e26" font-weight="500">ENERGY PER BIT (PICOJOULES / BIT) ACROSS LINK DISTANCE (0.1 M TO 10 M)</text>
+
+        <!-- Plot area: x=68..608 (w=540), y=34..226 (h=192) -->
+        <rect x="68" y="34" width="540" height="192" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+
+        <!-- Copper reach fade shaded band (updated dynamically) -->
+        <rect id="fadeBand" x="150" y="34" width="458" height="192" fill="#f5e6d3" opacity="0.42"/>
+        <text id="fadeBandLabel" x="598" y="49" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#9b4019">COPPER CLEANUP &amp; RETIMER ZONE</text>
+
+        <!-- Horizontal grid lines: 0, 10, 20, 30, 40 pJ/bit -->
+        <line x1="68" y1="226" x2="608" y2="226" stroke="#dccfba" stroke-width="1"/>
+        <line x1="68" y1="178" x2="608" y2="178" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="68" y1="130" x2="608" y2="130" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="68" y1="82" x2="608" y2="82" stroke="#ece4d5" stroke-width="1"/>
+        <line x1="68" y1="34" x2="608" y2="34" stroke="#ece4d5" stroke-width="1"/>
+
+        <!-- Y-axis labels -->
+        <text x="60" y="230" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">0</text>
+        <text x="60" y="182" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">10</text>
+        <text x="60" y="134" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">20</text>
+        <text x="60" y="86" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">30</text>
+        <text x="60" y="38" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9b4019" font-weight="500">40+</text>
+
+        <!-- Vertical Y-axis title -->
+        <text x="18" y="130" text-anchor="middle" transform="rotate(-90 18 130)" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Picojoules per bit</text>
+
+        <!-- Curves -->
+        <path id="pathCopper" fill="none" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="7 4" stroke-linecap="round"/>
+        <path id="pathOptical" fill="none" stroke="#3a2e26" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- Active distance vertical marker -->
+        <line id="markDistLine" x1="254" y1="34" x2="254" y2="226" stroke="#8f7d69" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+        <!-- Active data dots -->
+        <circle id="dotCopper" cx="254" cy="110" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.6"/>
+        <circle id="dotOptical" cx="254" cy="198" r="5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.6"/>
+
+        <!-- X-axis ticks -->
+        <text x="68" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">0.1 m</text>
+        <text x="172" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">2.0 m</text>
+        <text x="281" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">4.0 m</text>
+        <text x="390" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">6.0 m</text>
+        <text x="499" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">8.0 m</text>
+        <text x="608" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#54493f">10.0 m</text>
+
+        <!-- X-axis title -->
+        <text x="338" y="266" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Link distance across rack and server row (meters)</text>
+      </svg>
+
+      <p class="chart-cap"><strong>[Interactive Illustration]</strong> Copper stays cheap over short inches inside a rack, then climbs steeply as skin-effect loss forces digital cleanup circuits and retimers. Co-packaged silicon photonics stays nearly flat across meters of glass fiber as long as external lasers stay cool and ring modulators stay locked.</p>
+    </section>
+  </main>
+
+  <section class="s2s-act-band" aria-label="First-principles takeaways">
+    <div class="s2s-kicker">THREE PHYSICAL WALLS INSIDE THIS SIMULATOR</div>
+    <h2>Why Distance, Speed, and Heat Decide Every AI Interconnect</h2>
+    <div class="s2s-act-grid">
+      <div class="s2s-act-tile">
+        <span class="big">1. Copper wins inches</span>
+        <small>Below half a meter inside a chip package or short rack backplane, copper avoids light conversion overhead and beats fiber on energy per bit.</small>
+      </div>
+      <div class="s2s-act-tile">
+        <span class="big">2. Skin effect caps reach</span>
+        <small>At two hundred gigabits per lane and above, fast current crowds onto the thin outer copper skin and smears into heat within two meters.</small>
+      </div>
+      <div class="s2s-act-tile">
+        <span class="big">3. Cool external lasers hold lock</span>
+        <small>Bolting modulators beside the processor removes lossy board traces, while housing lasers in cool front cartridges stops heat-driven power drift.</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>Quiet Source Tracking: review_status: "draft_awaiting_meaning_review" · claims_allowed: false · [Interactive Illustration] — first-principles conceptual model grounded in Horowitz, Miller, and co-packaged optical interconnect physics, not a vendor hardware benchmark.</footer>
+</div>
+
+<script>
+(function () {
+  const slDist = document.getElementById("slDist");
+  const slRate = document.getElementById("slRate");
+  const slLock = document.getElementById("slLock");
+  const valDist = document.getElementById("valDist");
+  const valRate = document.getElementById("valRate");
+  const valLock = document.getElementById("valLock");
+
+  const kpiOpt = document.getElementById("kpiOpt");
+  const kpiOptSub = document.getElementById("kpiOptSub");
+  const kpiOptCard = document.getElementById("kpiOptCard");
+  const kpiCu = document.getElementById("kpiCu");
+  const kpiCuSub = document.getElementById("kpiCuSub");
+  const kpiCuCard = document.getElementById("kpiCuCard");
+  const kpiSave = document.getElementById("kpiSave");
+  const kpiSaveSub = document.getElementById("kpiSaveSub");
+  const kpiSaveCard = document.getElementById("kpiSaveCard");
+  const kpiStat = document.getElementById("kpiStat");
+  const kpiStatSub = document.getElementById("kpiStatSub");
+  const kpiStatCard = document.getElementById("kpiStatCard");
+
+  const diagBox = document.getElementById("diagBox");
+  const diagTitle = document.getElementById("diagTitle");
+  const diagText = document.getElementById("diagText");
+
+  const fadeBand = document.getElementById("fadeBand");
+  const pathCopper = document.getElementById("pathCopper");
+  const pathOptical = document.getElementById("pathOptical");
+  const markDistLine = document.getElementById("markDistLine");
+  const dotCopper = document.getElementById("dotCopper");
+  const dotOptical = document.getElementById("dotOptical");
+
+  const D_MIN = 0.1;
+  const D_MAX = 10.0;
+  const Y_MAX = 40.0;
+  const X_LEFT = 68;
+  const X_RIGHT = 608;
+  const Y_TOP = 34;
+  const Y_BOT = 226;
+
+  function cleanCopperReach(rateGbps) {
+    return Math.max(0.45, 3.6 / Math.pow(rateGbps / 100, 1.25));
+  }
+
+  function retimerCount(distM, rateGbps) {
+    const reach = cleanCopperReach(rateGbps);
+    return Math.max(0, Math.floor(distM / reach));
+  }
+
+  function copperEnergy(distM, rateGbps) {
+    const rateFactor = Math.pow(rateGbps / 100, 1.45);
+    const baseCu = 1.4 + 0.55 * (rateGbps / 100);
+    const skinLoss = distM * 1.35 * rateFactor;
+    const hops = retimerCount(distM, rateGbps);
+    const retimerCost = hops * (2.6 + 0.9 * (rateGbps / 100));
+    return baseCu + skinLoss + retimerCost;
+  }
+
+  function opticalEnergy(distM, rateGbps, lockPct) {
+    const lockFrac = lockPct / 100;
+    const baseOpt = 3.1 + 0.004 * rateGbps;
+    const packagingAndDrift = (1 - lockFrac) * (8.5 + 0.015 * rateGbps);
+    const fiberLoss = 0.08 * distM;
+    return baseOpt + packagingAndDrift + fiberLoss;
+  }
+
+  function mapX(distM) {
+    return X_LEFT + ((distM - D_MIN) / (D_MAX - D_MIN)) * (X_RIGHT - X_LEFT);
+  }
+
+  function mapY(pj) {
+    const clamped = Math.max(0, Math.min(Y_MAX, pj));
+    return Y_BOT - (clamped / Y_MAX) * (Y_BOT - Y_TOP);
+  }
+
+  function buildPath(xs, yFn) {
+    return xs.map(function (d, i) {
+      return (i === 0 ? "M" : "L") + mapX(d).toFixed(1) + "," + mapY(yFn(d)).toFixed(1);
+    }).join(" ");
+  }
+
+  function update() {
+    const distM = parseFloat(slDist.value);
+    const rateGbps = parseFloat(slRate.value);
+    const lockPct = parseFloat(slLock.value);
+
+    valDist.textContent = distM.toFixed(1) + " m";
+    valRate.textContent = Math.round(rateGbps) + " Gbps";
+    valLock.textContent = Math.round(lockPct) + "% lock";
+
+    const samples = [];
+    for (let i = 0; i <= 99; i += 1) {
+      samples.push(D_MIN + (i / 99) * (D_MAX - D_MIN));
+    }
+
+    pathCopper.setAttribute("d", buildPath(samples, function (d) { return copperEnergy(d, rateGbps); }));
+    pathOptical.setAttribute("d", buildPath(samples, function (d) { return opticalEnergy(d, rateGbps, lockPct); }));
+
+    const reach = cleanCopperReach(rateGbps);
+    const bandX = Math.min(X_RIGHT, Math.max(X_LEFT, mapX(reach)));
+    fadeBand.setAttribute("x", bandX.toFixed(1));
+    fadeBand.setAttribute("width", Math.max(0, X_RIGHT - bandX).toFixed(1));
+
+    const cuPj = copperEnergy(distM, rateGbps);
+    const optPj = opticalEnergy(distM, rateGbps, lockPct);
+    const hops = retimerCount(distM, rateGbps);
+
+    const xNow = mapX(distM);
+    markDistLine.setAttribute("x1", xNow.toFixed(1));
+    markDistLine.setAttribute("x2", xNow.toFixed(1));
+    dotCopper.setAttribute("cx", xNow.toFixed(1));
+    dotCopper.setAttribute("cy", mapY(cuPj).toFixed(1));
+    dotOptical.setAttribute("cx", xNow.toFixed(1));
+    dotOptical.setAttribute("cy", mapY(optPj).toFixed(1));
+
+    // 10-terabit/s rack link: 1 pJ/bit = 10 watts
+    const wattsSaved = (cuPj - optPj) * 10;
+    const thermalDrift = lockPct < 50;
+    const copperBroken = cuPj > 18 || hops >= 2;
+    const copperWins = cuPj < optPj;
+
+    kpiOpt.textContent = optPj.toFixed(1) + " pJ/b";
+    kpiOptSub.textContent = thermalDrift ? "Hot laser drift + board loss" : "Co-packaged lock " + Math.round(lockPct) + "%";
+    kpiOptCard.classList.toggle("is-hot", thermalDrift);
+
+    kpiCu.textContent = (cuPj > 99 ? "99+" : cuPj.toFixed(1)) + " pJ/b";
+    kpiCuSub.textContent = hops === 0 ? "Direct trace, no retimer" : hops + (hops === 1 ? " retimer hop needed" : " retimer hops needed");
+    kpiCuCard.classList.toggle("is-hot", copperBroken);
+
+    if (wattsSaved >= 0) {
+      kpiSave.textContent = Math.round(wattsSaved) + " W";
+      kpiSaveSub.textContent = "Saved vs. copper (10T link)";
+      kpiSaveCard.classList.remove("is-hot");
+    } else {
+      kpiSave.textContent = Math.round(Math.abs(wattsSaved)) + " W";
+      kpiSaveSub.textContent = "Copper saves at short reach";
+      kpiSaveCard.classList.remove("is-hot");
+    }
+
+    if (thermalDrift && copperBroken) {
+      kpiStat.textContent = "Dual Wall";
+      kpiStatSub.textContent = "Copper fades; laser drifts";
+      kpiStatCard.classList.add("is-hot");
+      diagBox.classList.add("is-danger");
+      diagTitle.textContent = "Failure Mode: Copper Fade Plus Thermal Drift";
+      diagText.textContent = "At " + distM.toFixed(1) + " meters and " + Math.round(rateGbps) + " gigabits per lane, copper burns " + cuPj.toFixed(1) + " picojoules per bit across " + hops + " retimer hops. Meanwhile, low thermal lock (" + Math.round(lockPct) + "%) leaves optical engines paying front-panel copper loss and hot laser current surge. Raise co-packaged lock to move lasers into cool external cartridges.";
+    } else if (thermalDrift) {
+      kpiStat.textContent = "Laser Drift";
+      kpiStatSub.textContent = "Uncooled optical loss";
+      kpiStatCard.classList.add("is-hot");
+      diagBox.classList.add("is-danger");
+      diagTitle.textContent = "Warning: Hot Laser & Long Board Copper";
+      diagText.textContent = "At " + Math.round(lockPct) + "% thermal lock, optical energy rises to " + optPj.toFixed(1) + " picojoules per bit because long circuit-board traces and warm lasers waste power. Move modulators beside the compute die and feed steady light from a cool front-panel laser module.";
+    } else if (copperWins) {
+      kpiStat.textContent = "Short Copper";
+      kpiStatSub.textContent = "Inside clean reach (" + reach.toFixed(1) + " m)";
+      kpiStatCard.classList.remove("is-hot");
+      diagBox.classList.remove("is-danger");
+      diagTitle.textContent = "Short-Reach Copper Zone";
+      diagText.textContent = "At " + distM.toFixed(1) + " meters and " + Math.round(rateGbps) + " gigabits per lane, copper stays inside its clean reach (" + reach.toFixed(1) + " meters) at " + cuPj.toFixed(1) + " picojoules per bit. Keep electrical copper for short inches inside one rack, and switch to fiber once distance stretches further.";
+    } else {
+      kpiStat.textContent = "Optical Lock";
+      kpiStatSub.textContent = "Flat fiber across row";
+      kpiStatCard.classList.remove("is-hot");
+      diagBox.classList.remove("is-danger");
+      diagTitle.textContent = "Safe Operating Zone: Co-Packaged Laser Link";
+      diagText.textContent = "At " + distM.toFixed(1) + " meters and " + Math.round(rateGbps) + " gigabits per lane, copper climbs to " + cuPj.toFixed(1) + " picojoules per bit (" + hops + (hops === 1 ? " retimer" : " retimers") + "), while co-packaged silicon photonics holds " + optPj.toFixed(1) + " picojoules per bit and saves " + Math.round(wattsSaved) + " watts per 10-terabit rack link.";
+    }
+  }
+
+  document.getElementById("btnFail").addEventListener("click", function () {
+    slDist.value = "6.0";
+    slRate.value = "400";
+    slLock.value = "15";
+    update();
+  });
+
+  document.getElementById("btnSafe").addEventListener("click", function () {
+    slDist.value = "5.0";
+    slRate.value = "200";
+    slLock.value = "95";
+    update();
+  });
+
+  slDist.addEventListener("input", update);
+  slRate.addEventListener("input", update);
+  slLock.addEventListener("input", update);
+
+  update();
+})();
+</script>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 02 · Evidence · PolicyOS S2S</title>
+<meta name="description" content="Verified evidence and local experiment record for PolicyOS.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="../guide/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+<style id="s2s-house-kit">
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root{--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-sand:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--s2s-serif:'Fraunces',Georgia,serif;--s2s-sans:'Inter Tight',system-ui,sans-serif;--s2s-mono:'JetBrains Mono',ui-monospace,monospace;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>POLICYOS</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-ev">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Source Record</p>
+    <h1 id="h1-ev">Every claim, <em>tied to a real local file and experiment</em></h1>
+    <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository. Nothing is guessed or invented.</p>
+
+    <div class="grid g4" style="margin:22px 0">
+      <div class="card"><p class="eyebrow">Exploration Lift</p><div class="kpi-val s2s-num">34.9% → 66.3%</div><p>Optimistic vs. greedy picks</p></div>
+      <div class="card"><p class="eyebrow">Proxy Collapse</p><div class="kpi-val s2s-num">58.1% → 15.9%</div><p>Unchecked score gaming</p></div>
+      <div class="card"><p class="eyebrow">Reward Hacking</p><div class="kpi-val s2s-num">24.5% → 0.0%</div><p>Exact RLVR vs. proxy RM</p></div>
+      <div class="card focus"><p class="eyebrow">Hybrid RLVR + PRM</p><div class="kpi-val rust s2s-num">84.0%</div><p>Held-out accuracy</p></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
+      <input type="search" id="ev-search" placeholder="Filter sources by title, topic, or finding..." style="max-width:360px" aria-label="Filter sources">
+      <div class="btn-row" role="group" aria-label="Filter by source group">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All groups</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">University</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Research lab</button>
+        <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="papers-tbl">
+        <thead><tr><th>ID</th><th>Finding &amp; Measured Result</th><th>Group</th><th>Bottleneck</th><th>Source File</th><th>Tools</th></tr></thead>
+        <tbody><tr data-lens="academia" data-limit="feedback_or_delay"><td class="mono" style="font-size:12px">murphy-2024-bellman-credit-assignment</td><td><strong>Reinforcement Learning: An Overview — Bellman Recursion, TD Bootstrapping &amp; Credit Assignment</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 01 verification confirms max-norm contraction ratio 0.808 &lt;= gamma=0.9 (error 0.0002 after 15 sweeps, V*(start)=9.3563 vs worked path 8.90), while online TD(0) updates every step (MSE 0.6934 vs MC MSE 0.0068 after 80 episodes).</span></td><td><span class="badge">University</span></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">source-passes/2412.05265-murphy-overview.md<br><span style="color:var(--s2s-muted)">id:a6ba2435f673</span></td><td class="mono" style="font-size:12px">A-BellmanCredit, D-DynaCheck</td></tr><tr data-lens="academia" data-limit="sample_support"><td class="mono" style="font-size:12px">foster-rakhlin-2023-interactive-ucb-coverage</td><td><strong>Foundations of Reinforcement Learning &amp; Interactive Decision Making — UCB &amp; Dataset Coverage</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 02 shows pure Greedy suffers 143.56 regret (34.88% optimal pulls) over 1,000 steps vs UCB1 regret 82.7 (66.32% optimal pulls), and pessimistic LCB cuts offline unsupported-arm error from 13.5% to 0.0%.</span></td><td><span class="badge">University</span></td><td><span class="badge rust">Too few real examples</span></td><td class="mono" style="font-size:12px">source-passes/2312.16730-foster-rakhlin-foundations.md<br><span style="color:var(--s2s-muted)">id:d2d1cafcd6ff</span></td><td class="mono" style="font-size:12px">B-SupportGuard</td></tr><tr data-lens="industrial_lab" data-limit="boundary_constraint"><td class="mono" style="font-size:12px">spinning-up-2024-ppo-trust-regions</td><td><strong>OpenAI Spinning Up — Policy Gradients, Advantage Baselines, GAE &amp; PPO Ratio Clipping</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 03 across 40 multi-epoch runs shows unclipped no-baseline updates collapse onto the noisy trap action 25.0% of the time (p_optimal=0.7516), whereas PPO clipping + baseline cuts wrong-collapse rate to 0.0% (p_optimal=0.9835).</span></td><td><span class="badge">Research lab</span></td><td><span class="badge rust">Hard safety or physical limits</span></td><td class="mono" style="font-size:12px">source-passes/spinning-up-implementation.md<br><span style="color:var(--s2s-muted)">id:625f780677f1</span></td><td class="mono" style="font-size:12px">C-TrustClip</td></tr><tr data-lens="industrial_lab" data-limit="incentive_or_proxy_gap"><td class="mono" style="font-size:12px">deepseek-r1-2025-rlvr-grpo-reward-hacking</td><td><strong>DeepSeek-R1 — Group-Relative Verifiable Reward RL (GRPO), KL Anchoring &amp; Verifier Hacking</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 04 shows zero-drift group-ranking drives proxy verifier score to 95.01% while collapsing held-out correctness from 58.13% to 15.88% (94.42% shortcut share, KL=1.6905); drift anchoring (beta=0.35) limits drift (KL=0.4373) and restores held-out correctness to 53.63%.</span></td><td><span class="badge">Research lab</span></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">source-passes/deepseek-r1.md<br><span style="color:var(--s2s-muted)">id:37589fc96076</span></td><td class="mono" style="font-size:12px">C-TrustClip, D-DynaCheck</td></tr><tr data-lens="industry" data-limit="feedback_or_delay"><td class="mono" style="font-size:12px">cleanrl-2024-off-policy-dqn-deadly-triad</td><td><strong>CleanRL Single-File DQN — Off-Policy Q-Learning, Replay Buffers &amp; Deadly Triad Stabilization</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 05 shows SARSA online return (-5.594) beats Q-learning (-21.478) under eps=0.15 exploration while Q-learning finds higher greedy return (4.0 vs 1.8); on the 2-state linear counterexample, live bootstrapping blows up 1.0 -&gt; 74,521.37 vs stabilized replay+target 0.0003.</span></td><td><span class="badge">Industry</span></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">source-passes/cleanrl-implementation.md<br><span style="color:var(--s2s-muted)">id:030414513466</span></td><td class="mono" style="font-size:12px">A-BellmanCredit</td></tr><tr data-lens="academia" data-limit="information"><td class="mono" style="font-size:12px">rl-fp-2026-function-approx-aliasing</td><td><strong>Function Approximation &amp; Value Generalization — Representation Aliasing vs. Weight Interference</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 06 verifies informative linear features reach unseen-state MSE=0.0 (vs tabular MSE=27.1852), whereas dropping a state clue causes irreducible aliased MSE=9.1214 even with 10x data and shared weights shift an untouched neighbor by 0.8457.</span></td><td><span class="badge">University</span></td><td><span class="badge rust">Missing or conflicting facts</span></td><td class="mono" style="font-size:12px">research/deep-surveys/function-approximation-and-value-generalization.md<br><span style="color:var(--s2s-muted)">id:44829d99a088</span></td><td class="mono" style="font-size:12px">A-BellmanCredit, B-SupportGuard</td></tr><tr data-lens="industrial_lab" data-limit="waiting_or_movement"><td class="mono" style="font-size:12px">rlvr-world-rlvmr-2025-world-models-planning</td><td><strong>RLVR-World &amp; RLVMR — World-Model Planning, Next-State Prediction &amp; Verifiable Meta-Reasoning</strong><br><span style="color:var(--s2s-muted);font-size:13px">Pinned trend packet documents RLVR-World lifting text-game state prediction 32.9% -&gt; 63.2% (+18.4% WebArena) and RLVMR cutting 31.2% repetitive loops (83.6% unseen); Lab 07 shows Dyna-Q (k=10) yields 3.59x fewer real episodes (1.93 vs 6.93) and real-transition checks recover shifted return from -6.0 to 4.56.</span></td><td><span class="badge">Research lab</span></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">analysis/trends/packets/rlvr-world-models-and-meta-reasoning.md<br><span style="color:var(--s2s-muted)">id:1b24d3249774</span></td><td class="mono" style="font-size:12px">D-DynaCheck</td></tr><tr data-lens="academia" data-limit="incentive_or_proxy_gap"><td class="mono" style="font-size:12px">lambert-2025-rlhf-book-dpo-kl-control</td><td><strong>RLHF Book — Preference Pairs, Learned Reward Models, DPO &amp; KL Reference Anchoring</strong><br><span style="color:var(--s2s-muted);font-size:13px">Deterministic Lab 08 shows unanchored RLHF (beta=0) inflates proxy score to 2.3949 (KL=4.2704) while crashing held-out quality 0.4617 -&gt; -1.1941; drift control (beta=1.2) restores 0.4975 (KL=0.0894), and direct pairwise preference reaches 0.8587 (KL=0.5816).</span></td><td><span class="badge">University</span></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">source-passes/rlhf-book.md<br><span style="color:var(--s2s-muted)">id:d53efb12597a</span></td><td class="mono" style="font-size:12px">C-TrustClip</td></tr><tr data-lens="academia" data-limit="incentive_or_proxy_gap"><td class="mono" style="font-size:12px">kumar-2025-llm-post-training-forgetting-drift</td><td><strong>LLM Post-Training Deep Dive — Catastrophic Forgetting, KL Drift &amp; Verifier Overfitting</strong><br><span style="color:var(--s2s-muted);font-size:13px">Grounded in Lab 04 (zero-KL KL=1.6905 dropping held-out correctness 58.13% -&gt; 15.88% vs KL-anchored 53.63%) and Lab 08 (unanchored KL=4.2704 crashing held-out quality to -1.1941).</span></td><td><span class="badge">University</span></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">source-passes/2502.21321-llm-post-training.md<br><span style="color:var(--s2s-muted)">id:ea77992529fb</span></td><td class="mono" style="font-size:12px">C-TrustClip</td></tr><tr data-lens="industry" data-limit="incentive_or_proxy_gap"><td class="mono" style="font-size:12px">trl-2025-post-training-heldout-separation</td><td><strong>Hugging Face TRL — Production Trainer Boundaries &amp; Isolating Reward Functions From Eval</strong><br><span style="color:var(--s2s-muted);font-size:13px">Operationalizes Lab 04 &amp; Lab 08 safeguards: flagging proxy-vs.-held-out divergence whenever training reward rises (+36.9 pp in Lab 04; +1.93 in Lab 08) while held-out correctness drops.</span></td><td><span class="badge">Industry</span></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">source-passes/trl-implementation.md<br><span style="color:var(--s2s-muted)">id:e30c3e9b08f8</span></td><td class="mono" style="font-size:12px">C-TrustClip, B-SupportGuard</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
+  <div class="wrap">
+    <p class="eyebrow">Reproducible Local Experiments</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Local computer tests <em>that anyone can re-run in seconds</em></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Test ID</th><th>Topic</th><th>Bottleneck</th><th>Measured Numbers</th><th>Plain Takeaway</th></tr></thead>
+        <tbody><tr><td class="mono" style="font-size:12px">lab01_bellman_credit_assignment</td><td><strong>Bellman Optimality, One-Step Recursion, and Credit Assignment</strong></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">worked_path_return_gamma_0_9=8.9 · optimal_v_start=9.3563 · max_contraction_ratio_observed=0.808 · contraction_bound_gamma=0.9</td><td style="font-size:13.5px;color:var(--s2s-muted)">Bellman optimality sweeps contracted max-norm error by at most 0.808 &lt;= gamma=0.9, reaching V*(start)=9.356 (worked path return=8.90). One-step TD(0) updated online without waiting for episode end and achieved MSE=0.6934 vs MC MSE=0.0068 after 80 episodes.</td></tr><tr><td class="mono" style="font-size:12px">lab02_exploration_ucb_coverage</td><td><strong>Exploration, UCB Information Value, and Offline Dataset Coverage</strong></td><td><span class="badge rust">Too few real examples</span></td><td class="mono" style="font-size:12px">greedy_mean_regret_1000=143.56 · greedy_optimal_arm_share=0.3488 · eps_greedy_mean_regret_1000=55.01 · ucb1_mean_regret_1000=82.7</td><td style="font-size:13.5px;color:var(--s2s-muted)">Over 1,000 steps, pure Greedy suffered 143.56 regret (only 34.9% optimal pulls) due to early lock-in, vs UCB1 regret=82.7 (66.3% optimal pulls). Offline naive max picked an under-supported bad arm 13.5% of runs, reduced to 0.0% by pessimistic LCB.</td></tr><tr><td class="mono" style="font-size:12px">lab03_policy_gradient_ppo_clip</td><td><strong>Policy Gradients, Advantage Baselines, and PPO Ratio Clipping</strong></td><td><span class="badge rust">Hard safety or physical limits</span></td><td class="mono" style="font-size:12px">unclipped_no_baseline_p_optimal=0.7516 · unclipped_no_baseline_wrong_collapse_rate=0.25 · unclipped_with_baseline_grad_norm=0.1161 · unclipped_no_baseline_grad_norm=0.119</td><td style="font-size:13.5px;color:var(--s2s-muted)">Across 40 multi-epoch policy-update runs, unclipped updates without a baseline collapsed onto the noisy trap action 25.0% of the time (p_optimal=0.752), whereas step-capped ratio clipping + baseline cut wrong-collapse rate to 0.0% and achieved p_optimal=0.984.</td></tr><tr><td class="mono" style="font-size:12px">lab04_rlvr_grpo_reward_hacking</td><td><strong>Verifiable-Reward RL (GRPO), KL Anchoring, and Reward Hacking</strong></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">reference_heldout_correctness=0.5813 · zero_kl_proxy_verifier_score=0.9501 · zero_kl_heldout_correctness=0.1588 · zero_kl_shortcut_share=0.9442</td><td style="font-size:13.5px;color:var(--s2s-muted)">Under zero-drift group-ranking, proxy verifier score surged to 95.0% while held-out correctness collapsed from 58.1% to 15.9% (shortcut share=94.4%, KL=1.69). Adding drift anchoring (beta=0.35) limited drift (KL=0.44) and raised held-out correctness to 53.6%.</td></tr><tr><td class="mono" style="font-size:12px">lab05_off_policy_q_learning_deadly_triad</td><td><strong>Off-Policy Q-Learning, Replay Decoupling, and the Deadly Triad</strong></td><td><span class="badge rust">Slow or missing checks</span></td><td class="mono" style="font-size:12px">sarsa_online_return_eps_0_15=-5.594 · qlearning_online_return_eps_0_15=-21.478 · sarsa_greedy_return=1.8 · qlearning_greedy_return=4.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Under eps=0.15 exploration, SARSA achieved higher online return (-5.59 vs Q-learning -21.48) by avoiding the cliff, while Q-learning found the higher greedy return (4.00 vs 1.80). On the 2-state linear off-policy counterexample, live bootstrapping blew up from 1.0 to 74521.4, whereas replay coverage plus a frozen target network stabilized weight toward 0 (0.0003).</td></tr><tr><td class="mono" style="font-size:12px">lab06_function_approximation_generalization</td><td><strong>Function Approximation, Feature Representation, and Value Generalization</strong></td><td><span class="badge rust">Missing or conflicting facts</span></td><td class="mono" style="font-size:12px">tabular_unseen_state_mse=27.1852 · informative_linear_unseen_mse=0.0 · aliased_linear_mse_with_10x_data=9.1214 · cross_state_interference_shift=0.8457</td><td style="font-size:13.5px;color:var(--s2s-muted)">Informative linear features generalized to unseen states with MSE=0.000000 (vs tabular MSE=27.19). Dropping the lane clue caused state aliasing with an irreducible MSE=9.12 even with 10x data, while shared weights caused a 0.846 interference shift on an untouched neighbor.</td></tr><tr><td class="mono" style="font-size:12px">lab07_world_models_dyna_planning</td><td><strong>World Models, Model-Based Planning, and Verifiable Meta-Reasoning</strong></td><td><span class="badge rust">Waiting on memory or data moves</span></td><td class="mono" style="font-size:12px">model_free_episodes_to_optimal=6.93 · dyna_q_k10_episodes_to_optimal=1.93 · real_episode_speedup_ratio=3.59 · stale_model_post_shift_avg_return=-6.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Dyna-Q (k=10 planning steps/real step) reached the optimal 9-step path in 1.9 real episodes vs 6.9 for model-free Q-learning (3.59x fewer real episodes). After an environment shift, planning on a stale model collapsed return to -6.00, whereas checking real transitions restored return to 4.56.</td></tr><tr><td class="mono" style="font-size:12px">lab08_preference_rlhf_dpo_kl_control</td><td><strong>Preference RL, RLHF, DPO, and KL Reference Control</strong></td><td><span class="badge rust">Easy tests that reward shortcuts</span></td><td class="mono" style="font-size:12px">reference_heldout_quality=0.4617 · rlhf_no_kl_proxy_score=2.3949 · rlhf_no_kl_heldout_quality=-1.1941 · rlhf_no_kl_divergence=4.2704</td><td style="font-size:13.5px;color:var(--s2s-muted)">Unanchored RLHF (beta=0) maximized proxy score to 2.39 but drifted (KL=4.27) and crashed held-out quality from 0.46 to -1.19. Adding drift control (beta=1.2) raised held-out quality to 0.50 (KL=0.09), and direct pairwise preference reached held-out quality 0.86 without a separate reward model.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">PolicyOS · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>RL First Principles</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const q = document.getElementById("ev-search");
+  const rows = Array.from(document.querySelectorAll("#papers-tbl tbody tr"));
+  const chips = Array.from(document.querySelectorAll("[data-lens-filter]"));
+  let activeLens = "all";
+  function apply(){
+    const term = (q ? q.value : "").trim().toLowerCase();
+    rows.forEach(r => {
+      const lens = r.getAttribute("data-lens") || "";
+      const txt = r.textContent.toLowerCase();
+      const okLens = activeLens === "all" || lens === activeLens;
+      const okTerm = !term || txt.includes(term);
+      r.style.display = (okLens && okTerm) ? "" : "none";
+    });
+  }
+  if (q) q.addEventListener("input", apply);
+  chips.forEach(c => c.addEventListener("click", () => {
+    activeLens = c.getAttribute("data-lens-filter");
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>

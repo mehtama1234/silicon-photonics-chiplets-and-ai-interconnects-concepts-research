@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-policyos-s2s",
+    "source_repo": "rl-first-principles",
+    "source_path": "papers/findings-ledger.json",
+    "source_sha256": "951069032be90424cb75176d5bf8c64e26ba16b6f2eb08a3be3a78a7671cc3fc",
+    "target_product": "scottystudio",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "objective": "Across the 8 reinforcement-learning pillars and 10 SHA-256 pinned sources in papers/findings-ledger.json, one structural law governs every sequential decision and LLM post-training stack: raw optimization pressure does not produce reliable ",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "8e7d5c294fac7f0349c22ad8257c459e2ae92f663e935cf1105cfc68be7bedf1"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImluY2VudGl2ZV9vcl9wcm94eV9nYXAiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLXBvbGljeW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyB0aGUgOCByZWluZm9yY2VtZW50LWxlYXJuaW5nIHBpbGxhcnMgYW5kIDEwIFNIQS0yNTYgcGlubmVkIHNvdXJjZXMgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgZ292ZXJucyBldmVyeSBzZXF1ZW50aWFsIGRlY2lzaW9uIGFuZCBMTE0gcG9zdC10cmFpbmluZyBzdGFjazogcmF3IG9wdGltaXphdGlvbiBwcmVzc3VyZSBkb2VzIG5vdCBwcm9kdWNlIHJlbGlhYmxlICIsInBheWxvYWRfc2hhMjU2IjoiOGU3ZDVjMjk0ZmFjN2YwMzQ5YzIyYWQ4MjU3YzQ1OWUyYWU5MmY2NjNlOTM1Y2YxMTA1Y2ZjNjhiZTdiZWRmMSIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InBhcGVycy9maW5kaW5ncy1sZWRnZXIuanNvbiIsInNvdXJjZV9yZXBvIjoicmwtZmlyc3QtcHJpbmNpcGxlcyIsInNvdXJjZV9zaGEyNTYiOiI5NTEwNjkwMzJiZTkwNDI0Y2I3NTE3NmQ1YmY4YzY0ZTI2YmExNmI2ZjJlYjA4YTNiZTNhNzhhNzY3MWNjM2ZjIiwidGFyZ2V0X3Byb2R1Y3QiOiJzY290dHlzdHVkaW8ifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

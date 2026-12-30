@@ -1,0 +1,15 @@
+{
+  "name": "Silicon Photonics & Chiplets · Signal-Desk",
+  "short_name": "Photonics & Chiplets",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4ede1",
+  "theme_color": "#3a2e26",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

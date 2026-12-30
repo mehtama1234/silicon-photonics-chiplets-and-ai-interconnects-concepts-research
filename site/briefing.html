@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Silicon Photonics, Chiplets &amp; AI Interconnects from First Principles — 5-Min Audio Brief &amp; NotebookLM Script</title>
+<meta name="description" content="Spoken 5-minute plain-English brief and downloadable NotebookLM study script covering all 10 chapters of Silicon Photonics, Chiplets &amp; AI Interconnects."/>
+<meta property="og:title" content="Silicon Photonics, Chiplets &amp; AI Interconnects — 5-Min Audio Brief"/>
+<meta property="og:description" content="Spoken 5-minute plain-English brief and downloadable NotebookLM study script covering all 10 chapters of Silicon Photonics, Chiplets &amp; AI Interconnects."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+
+  :root {
+    --p2c-page: #f4ede1;
+    --p2c-paper: #fbf8f2;
+    --p2c-sand: #ece4d5;
+    --p2c-line: #dccfba;
+    --p2c-ink: #211a16;
+    --p2c-esp: #3a2e26;
+    --p2c-esp-2: #4a3a2f;
+    --p2c-mute: #54493f;
+    --p2c-rust: #9b4019;
+    --p2c-peach: #e3b98f;
+    --p2c-tint: #f5e6d3;
+    --p2c-on-dark: #f4ede1;
+    --p2c-on-dark-mute: #c9b8a2;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--p2c-page);
+    color: var(--p2c-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .s2s-wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  .s2s-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-mute);
+  }
+  .s2s-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .s2s-nav a {
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-nav a.is-active {
+    color: var(--p2c-esp);
+    background: var(--p2c-tint);
+    border: 1px solid var(--p2c-line);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .s2s-hero {
+    padding: 26px 0 22px;
+    border-bottom: 2px solid var(--p2c-esp);
+  }
+  .s2s-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 500;
+  }
+  .s2s-hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    color: var(--p2c-esp);
+  }
+  .s2s-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-esp);
+  }
+  .s2s-pill {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 999px;
+    padding: 4px 11px;
+  }
+
+  .s2s-player {
+    background: var(--p2c-esp);
+    color: var(--p2c-on-dark);
+    border: 1px solid var(--p2c-esp-2);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 24px 0 26px;
+  }
+  .s2s-player-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+  .s2s-player-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-peach);
+    font-weight: 500;
+  }
+  .s2s-player-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-on-dark-mute);
+  }
+  .s2s-progress-track {
+    height: 6px;
+    background: var(--p2c-esp-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .s2s-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--p2c-peach);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .s2s-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-pbtn {
+    appearance: none;
+    border: 1px solid rgba(227, 185, 143, 0.38);
+    background: var(--p2c-esp-2);
+    color: var(--p2c-on-dark);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .s2s-pbtn:hover {
+    border-color: var(--p2c-peach);
+  }
+  .s2s-pbtn-primary {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-pbtn-primary:hover {
+    background: #b04b20;
+    border-color: #b04b20;
+  }
+  .s2s-pbtn-crema {
+    background: var(--p2c-peach);
+    border-color: var(--p2c-peach);
+    color: var(--p2c-ink);
+  }
+  .s2s-speed-group {
+    display: inline-flex;
+    align-items: center;
+    background: #2c221c;
+    border: 1px solid rgba(227, 185, 143, 0.28);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .s2s-speed-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--p2c-on-dark-mute);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .s2s-speed-btn.is-active {
+    background: var(--p2c-peach);
+    color: var(--p2c-ink);
+    font-weight: 600;
+  }
+  .s2s-spacer {
+    flex: 1 1 auto;
+  }
+  .s2s-fallback-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--p2c-esp-2);
+    border-left: 3px solid var(--p2c-peach);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--p2c-on-dark);
+    display: none;
+  }
+  .s2s-fallback-note.is-visible {
+    display: block;
+  }
+
+  .s2s-chapters-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .s2s-chapters-hint {
+    font-size: 13.5px;
+    color: var(--p2c-mute);
+    margin: 0;
+  }
+  .s2s-ch-card {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0 0 18px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .s2s-ch-card.is-speaking {
+    border-color: var(--p2c-rust);
+    box-shadow: 0 0 0 2px rgba(155, 64, 25, 0.16);
+  }
+  .s2s-ch-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .s2s-ch-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-ch-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 600;
+  }
+  .s2s-ch-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-mini-btn {
+    appearance: none;
+    background: var(--p2c-sand);
+    color: var(--p2c-esp);
+    border: 1px solid var(--p2c-line);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .s2s-mini-btn:hover {
+    border-color: var(--p2c-rust);
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-card.is-speaking .s2s-mini-btn {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-mini-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-mini-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-ch-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.24;
+    margin: 4px 0 8px;
+    color: var(--p2c-esp);
+    cursor: pointer;
+  }
+  .s2s-ch-title:hover {
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16.5px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-why-box {
+    background: var(--p2c-sand);
+    border-left: 4px solid var(--p2c-rust);
+    padding: 11px 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 14px;
+  }
+  .s2s-why-label {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--p2c-rust);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .s2s-why-box p {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16px;
+    color: var(--p2c-esp);
+  }
+  .s2s-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .s2s-card {
+    background: var(--p2c-page);
+    border: 1px solid var(--p2c-line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .s2s-card-rust {
+    border-left: 3px solid var(--p2c-rust);
+    background: var(--p2c-tint);
+  }
+  .s2s-card h3 {
+    margin: 0 0 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p2c-esp);
+  }
+  .s2s-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--p2c-ink);
+  }
+  .s2s-takeaway {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--p2c-esp);
+    color: var(--p2c-paper);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .s2s-takeaway strong {
+    color: var(--p2c-peach);
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-mute);
+  }
+
+  @media (max-width: 640px) {
+    .s2s-wrap { padding: 20px 16px 48px; }
+    .s2s-player { padding: 16px; }
+    .s2s-ch-card { padding: 18px 16px; }
+    .s2s-spacer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary Navigation">
+    <span>SILICON PHOTONICS, CHIPLETS &amp; AI INTERCONNECTS</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html" class="is-active" aria-current="page">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">5-MIN AUDIO BRIEF &amp; NOTEBOOKLM SCRIPT</div>
+    <h1>Silicon Photonics, Chiplets &amp; AI Interconnects from First Principles</h1>
+    <p class="s2s-sub"><em>Modern AI chips spend far more electricity pushing data between chips and racks than doing the actual arithmetic inside silicon.</em></p>
+    <div class="s2s-pills">
+      <span class="s2s-pill">10 Spoken Chapters</span>
+      <span class="s2s-pill">~5 Min Listen</span>
+      <span class="s2s-pill">Plain-Text Script Ready for NotebookLM</span>
+    </div>
+  </header>
+
+  <section class="s2s-player" aria-label="Browser Audio Player">
+    <div class="s2s-player-head">
+      <span class="s2s-player-kicker">BUILT-IN SPOKEN PLAYER · BROWSER VOICE</span>
+      <span class="s2s-player-status" id="s2sPlayerStatus">Ready · Chapter 01 of 10</span>
+    </div>
+    <div class="s2s-progress-track" aria-hidden="true">
+      <div class="s2s-progress-fill" id="s2sProgressFill"></div>
+    </div>
+    <div class="s2s-controls">
+      <button type="button" class="s2s-pbtn s2s-pbtn-primary" id="s2sPlayBtn">Listen Aloud</button>
+      <button type="button" class="s2s-pbtn" id="s2sStopBtn">Stop</button>
+      <div class="s2s-speed-group" role="group" aria-label="Playback Speed">
+        <button type="button" class="s2s-speed-btn" data-rate="0.9">0.9x</button>
+        <button type="button" class="s2s-speed-btn is-active" data-rate="1.0">1.0x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.25">1.25x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.5">1.5x</button>
+      </div>
+      <span class="s2s-spacer"></span>
+      <a class="s2s-pbtn" href="downloads/silicon-photonics-chiplets-notebooklm-brief.txt" download>Download Script (.txt)</a>
+      <button type="button" class="s2s-pbtn" id="s2sCopyBtn">Copy Full Script</button>
+    </div>
+    <p class="s2s-fallback-note" id="s2sFallbackNote" role="status">
+      Your browser does not provide built-in speech playback here. Use Download Script (.txt) or Copy Full Script above to drop this brief into NotebookLM Audio Overviews or read offline.
+    </p>
+  </section>
+
+  <section aria-label="Spoken Chapters">
+    <div class="s2s-chapters-head">
+      <span class="s2s-kicker">CHAPTER-BY-CHAPTER SPOKEN SCRIPT</span>
+      <p class="s2s-chapters-hint">Click any chapter title or button to start listening from that point.</p>
+    </div>
+
+    <article class="s2s-ch-card" id="brief-01" data-ch-index="0">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 01</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="0">Listen from Chapter 01</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-01">Read Chapter 01 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="0">Five Plain Steps Explain Why Moving Bits Across Wires Now Costs More Than Math</h2>
+      <p class="s2s-ch-sub"><em>Modern AI chips spend far more electricity pushing data between chips and racks than doing the actual arithmetic inside silicon.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do modern AI clusters burn most of their power and time moving numbers across wires instead of multiplying them?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Data moves from tiny math circuits out through chiplet bridges, copper traces, optical engines, and glass fibers across the room.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Building faster math cores while ignoring wire energy leaves expensive silicon idle waiting for data to arrive.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Moving bits across metal wires now sets the real power and speed limit of modern AI systems.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-02" data-ch-index="1">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 02</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="1">Listen from Chapter 02</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-02">Read Chapter 02 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="1">Why Giant Single Silicon Chips Hit a Hard Size and Yield Ceiling</h2>
+      <p class="s2s-ch-sub"><em>Lithography scanners cannot print a single chip larger than one mask field, and tiny dust defects ruin giant dies much faster.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why cannot chip factories simply print one dinner-plate-sized AI chip instead of wiring many smaller chips together?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Scanner optics cap maximum single-die area, while random wafer defects lower the share of working giant chips.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Pushing monolithic dies right up to the scanner limit drives steep wafer waste and leaves no room for extra memory.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Scanner optics and wafer defect math force modern AI hardware to grow beyond single-piece silicon chips.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-03" data-ch-index="2">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 03</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="2">Listen from Chapter 03</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-03">Read Chapter 03 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="2">Splitting One Giant Chip Into Small Chiplets Linked Over a Silicon Bridge</h2>
+      <p class="s2s-ch-sub"><em>Placing smaller compute and memory chiplets side by side on a shared silicon bridge restores giant-chip speed at much higher factory yield.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How do engineers wire separate small silicon tiles together closely enough that they behave like one giant unified processor?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Tested compute and memory chiplets sit side by side on a fine silicon interposer or bridge inside one shared package.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Package warping, uneven heat spread across mismatched tiles, and tight bump spacing make multi-chiplet assembly delicate and costly.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Chiplets linked over fine silicon bridges break past the single-chip size wall while keeping factory yield high.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-04" data-ch-index="3">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 04</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="3">Listen from Chapter 04</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-04">Read Chapter 04 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="3">Why Copper Wires Fade Fast as Signal Speeds Climb Above Two Hundred Gigabits</h2>
+      <p class="s2s-ch-sub"><em>High-frequency electrical pulses crowd onto the thin outer skin of copper wires, turning fast signals into heat within a meter.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a simple copper cable carry low-speed signals across a room yet lose two-hundred-gigabit signals in less than two meters?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Fast electrical pulses shrink onto the copper wire skin, lose strength rapidly, and require power-hungry receiver cleanup circuits.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Stretching high-speed copper cables beyond two meters forces thick heavy bundles, hot cleanup chips, and rising bit errors.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Copper works well over short inches inside a rack, but skin-effect loss forces longer high-speed links to move to light.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-05" data-ch-index="4">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 05</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="4">Listen from Chapter 05</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-05">Read Chapter 05 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="4">Turning Electrical Bits Into Laser Light Inside Silicon Waveguides</h2>
+      <p class="s2s-ch-sub"><em>Tiny silicon channels guide infrared laser light on a chip, switching brightness billions of times per second to encode digital bits.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How can an ordinary silicon chip guide a beam of laser light and stamp digital ones and zeros onto it?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Steady infrared laser light enters silicon waveguides, gets switched bright or dark by voltage modulators, travels through glass fiber, and hits a detector.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Microscopic dust, rough waveguide walls, or tiny alignment slips between chip and glass fiber leak light and weaken the link.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Silicon waveguides and fast modulators turn electrical bits into infrared light that crosses entire buildings without fading.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-06" data-ch-index="5">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 06</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="5">Listen from Chapter 06</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-06">Read Chapter 06 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="5">Why Placing Light Engines Next to the Compute Chip Slashes Wattage Per Bit</h2>
+      <p class="s2s-ch-sub"><em>Moving optical conversion from the rack front panel right onto the chip package eliminates inches of lossy copper and cuts link power sharply.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does moving a fiber-optic module ten centimeters closer to a switch or AI chip save hundreds of watts per rack?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Tiny optical engines sit millimeters from the main silicon die on one shared package, turning bits into light immediately.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Putting optical engines directly inside the main chip package makes field replacement harder if one optical lane fails.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Bringing optical engines right beside the compute die removes lossy board copper and slashes interconnect energy per bit.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-07" data-ch-index="6">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 07</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="6">Listen from Chapter 07</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-07">Read Chapter 07 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="6">Packing Dozens of Light Colors Into One Glass Fiber Without Cross-Talk</h2>
+      <p class="s2s-ch-sub"><em>Different infrared wavelengths travel down the same hair-thin glass fiber simultaneously without colliding, multiplying data capacity per strand.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How can one single hair-thin strand of glass carry dozens of independent high-speed data streams at the exact same instant?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Separate modulators imprint data onto distinct infrared colors, combine them into one glass fiber, and separate them at the far receiver.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>If chip temperature drifts by even a few degrees, tuned silicon rings shift off their target color and drop bits.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Sending many non-interfering light colors through one fiber multiplies AI interconnect capacity without multiplying glass strands.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-08" data-ch-index="7">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 08</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="7">Listen from Chapter 08</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-08">Read Chapter 08 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="7">Why Laser Heat Sensitivity Makes Optical Chips Tricky Inside Hot AI Racks</h2>
+      <p class="s2s-ch-sub"><em>Semiconductor lasers lose efficiency and fail rapidly near ninety-degree chips, so practical systems keep lasers cool in replaceable front modules.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do modern co-packaged optical systems keep the actual laser diodes outside the hot chip package instead of gluing them onto the processor?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Cool, serviceable front-panel laser modules feed steady unmodulated infrared light over fiber into the hot optical engines beside the processor.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Mounting lasers directly beside hot AI dies causes rapid thermal wear, higher power draw, and painful whole-package replacements.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Keep optical modulators next to the hot compute chip, but keep heat-sensitive lasers cool and swappable outside the package.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-09" data-ch-index="8">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 09</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="8">Listen from Chapter 09</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-09">Read Chapter 09 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="8">Optical Circuit Switches Rewire Entire AI Clusters Without Burning Switch Power</h2>
+      <p class="s2s-ch-sub"><em>Tiny tilting mirrors or waveguides steer whole beams of light directly between racks, cutting out electrical switch chips and their heavy wattage.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How can a data center reconnect thousands of AI servers on the fly without converting light back into electricity at every switch hop?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Microscopic mirrors steer raw light beams straight between fibers, dynamically reshaping cluster connections without electrical conversion.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Optical circuit switches rearrange whole links over milliseconds rather than routing single microsecond packets, so they cannot replace every packet switch.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Optical circuit switches steer raw light to reshape giant AI clusters cheaply, complementing fast electrical switches inside each rack.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-10" data-ch-index="9">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 10</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="9">Listen from Chapter 10</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-10">Read Chapter 10 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="9">[3-5 Year Outlook] Co-Packaged Optics, Glass Substrates, and Optical Memory Fabrics Through 2031</h2>
+      <p class="s2s-ch-sub"><em>Through 2031, flatter glass package substrates, co-packaged optical chiplets, and direct optical memory links will turn whole server rows into one chip.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How will packaging materials and optical chiplet links change the physical shape of large AI computers between now and 2031?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Glass substrates hold huge chiplet arrays flat while co-packaged optical chiplets link compute and shared memory directly across racks.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Glass cracking during manufacturing, fiber assembly yield, and strict cleanroom connector handling remain hard engineering hurdles before mass volume.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Through 2031, glass substrates and co-packaged optical chiplets will stretch unified AI computing far beyond a single copper rack.</div>
+    </article>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL THIRTEEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">Silicon Photonics &amp; Chiplets</span><a href="https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI Energy, Cooling &amp; Grid</a><a href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Robotics &amp; Sim-to-Real</a><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Quiet Source Tracking: review_status: &quot;draft_awaiting_meaning_review&quot; · claims_allowed: false · Local lab simulations, published reports, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+
+<script>
+(function() {
+  var CHAPTERS = [
+    {"num": "01", "title": "Five Plain Steps Explain Why Moving Bits Across Wires Now Costs More Than Math", "spoken": "Chapter 1. Five Plain Steps Explain Why Moving Bits Across Wires Now Costs More Than Math. Modern AI chips spend far more electricity pushing data between chips and racks than doing the actual arithmetic inside silicon. The core question. Why do modern AI clusters burn most of their power and time moving numbers across wires instead of multiplying them? What happens. Data moves from tiny math circuits out through chiplet bridges, copper traces, optical engines, and glass fibers across the room. Why it breaks. Building faster math cores while ignoring wire energy leaves expensive silicon idle waiting for data to arrive. Takeaway. Moving bits across metal wires now sets the real power and speed limit of modern AI systems."},
+    {"num": "02", "title": "Why Giant Single Silicon Chips Hit a Hard Size and Yield Ceiling", "spoken": "Chapter 2. Why Giant Single Silicon Chips Hit a Hard Size and Yield Ceiling. Lithography scanners cannot print a single chip larger than one mask field, and tiny dust defects ruin giant dies much faster. The core question. Why cannot chip factories simply print one dinner-plate-sized AI chip instead of wiring many smaller chips together? What happens. Scanner optics cap maximum single-die area, while random wafer defects lower the share of working giant chips. Why it breaks. Pushing monolithic dies right up to the scanner limit drives steep wafer waste and leaves no room for extra memory. Takeaway. Scanner optics and wafer defect math force modern AI hardware to grow beyond single-piece silicon chips."},
+    {"num": "03", "title": "Splitting One Giant Chip Into Small Chiplets Linked Over a Silicon Bridge", "spoken": "Chapter 3. Splitting One Giant Chip Into Small Chiplets Linked Over a Silicon Bridge. Placing smaller compute and memory chiplets side by side on a shared silicon bridge restores giant-chip speed at much higher factory yield. The core question. How do engineers wire separate small silicon tiles together closely enough that they behave like one giant unified processor? What happens. Tested compute and memory chiplets sit side by side on a fine silicon interposer or bridge inside one shared package. Why it breaks. Package warping, uneven heat spread across mismatched tiles, and tight bump spacing make multi-chiplet assembly delicate and costly. Takeaway. Chiplets linked over fine silicon bridges break past the single-chip size wall while keeping factory yield high."},
+    {"num": "04", "title": "Why Copper Wires Fade Fast as Signal Speeds Climb Above Two Hundred Gigabits", "spoken": "Chapter 4. Why Copper Wires Fade Fast as Signal Speeds Climb Above Two Hundred Gigabits. High-frequency electrical pulses crowd onto the thin outer skin of copper wires, turning fast signals into heat within a meter. The core question. Why does a simple copper cable carry low-speed signals across a room yet lose two-hundred-gigabit signals in less than two meters? What happens. Fast electrical pulses shrink onto the copper wire skin, lose strength rapidly, and require power-hungry receiver cleanup circuits. Why it breaks. Stretching high-speed copper cables beyond two meters forces thick heavy bundles, hot cleanup chips, and rising bit errors. Takeaway. Copper works well over short inches inside a rack, but skin-effect loss forces longer high-speed links to move to light."},
+    {"num": "05", "title": "Turning Electrical Bits Into Laser Light Inside Silicon Waveguides", "spoken": "Chapter 5. Turning Electrical Bits Into Laser Light Inside Silicon Waveguides. Tiny silicon channels guide infrared laser light on a chip, switching brightness billions of times per second to encode digital bits. The core question. How can an ordinary silicon chip guide a beam of laser light and stamp digital ones and zeros onto it? What happens. Steady infrared laser light enters silicon waveguides, gets switched bright or dark by voltage modulators, travels through glass fiber, and hits a detector. Why it breaks. Microscopic dust, rough waveguide walls, or tiny alignment slips between chip and glass fiber leak light and weaken the link. Takeaway. Silicon waveguides and fast modulators turn electrical bits into infrared light that crosses entire buildings without fading."},
+    {"num": "06", "title": "Why Placing Light Engines Next to the Compute Chip Slashes Wattage Per Bit", "spoken": "Chapter 6. Why Placing Light Engines Next to the Compute Chip Slashes Wattage Per Bit. Moving optical conversion from the rack front panel right onto the chip package eliminates inches of lossy copper and cuts link power sharply. The core question. Why does moving a fiber-optic module ten centimeters closer to a switch or AI chip save hundreds of watts per rack? What happens. Tiny optical engines sit millimeters from the main silicon die on one shared package, turning bits into light immediately. Why it breaks. Putting optical engines directly inside the main chip package makes field replacement harder if one optical lane fails. Takeaway. Bringing optical engines right beside the compute die removes lossy board copper and slashes interconnect energy per bit."},
+    {"num": "07", "title": "Packing Dozens of Light Colors Into One Glass Fiber Without Cross-Talk", "spoken": "Chapter 7. Packing Dozens of Light Colors Into One Glass Fiber Without Cross-Talk. Different infrared wavelengths travel down the same hair-thin glass fiber simultaneously without colliding, multiplying data capacity per strand. The core question. How can one single hair-thin strand of glass carry dozens of independent high-speed data streams at the exact same instant? What happens. Separate modulators imprint data onto distinct infrared colors, combine them into one glass fiber, and separate them at the far receiver. Why it breaks. If chip temperature drifts by even a few degrees, tuned silicon rings shift off their target color and drop bits. Takeaway. Sending many non-interfering light colors through one fiber multiplies AI interconnect capacity without multiplying glass strands."},
+    {"num": "08", "title": "Why Laser Heat Sensitivity Makes Optical Chips Tricky Inside Hot AI Racks", "spoken": "Chapter 8. Why Laser Heat Sensitivity Makes Optical Chips Tricky Inside Hot AI Racks. Semiconductor lasers lose efficiency and fail rapidly near ninety-degree chips, so practical systems keep lasers cool in replaceable front modules. The core question. Why do modern co-packaged optical systems keep the actual laser diodes outside the hot chip package instead of gluing them onto the processor? What happens. Cool, serviceable front-panel laser modules feed steady unmodulated infrared light over fiber into the hot optical engines beside the processor. Why it breaks. Mounting lasers directly beside hot AI dies causes rapid thermal wear, higher power draw, and painful whole-package replacements. Takeaway. Keep optical modulators next to the hot compute chip, but keep heat-sensitive lasers cool and swappable outside the package."},
+    {"num": "09", "title": "Optical Circuit Switches Rewire Entire AI Clusters Without Burning Switch Power", "spoken": "Chapter 9. Optical Circuit Switches Rewire Entire AI Clusters Without Burning Switch Power. Tiny tilting mirrors or waveguides steer whole beams of light directly between racks, cutting out electrical switch chips and their heavy wattage. The core question. How can a data center reconnect thousands of AI servers on the fly without converting light back into electricity at every switch hop? What happens. Microscopic mirrors steer raw light beams straight between fibers, dynamically reshaping cluster connections without electrical conversion. Why it breaks. Optical circuit switches rearrange whole links over milliseconds rather than routing single microsecond packets, so they cannot replace every packet switch. Takeaway. Optical circuit switches steer raw light to reshape giant AI clusters cheaply, complementing fast electrical switches inside each rack."},
+    {"num": "10", "title": "[3-5 Year Outlook] Co-Packaged Optics, Glass Substrates, and Optical Memory Fabrics Through 2031", "spoken": "Chapter 10. Three-to-five-year outlook. Co-Packaged Optics, Glass Substrates, and Optical Memory Fabrics Through 2031. Through 2031, flatter glass package substrates, co-packaged optical chiplets, and direct optical memory links will turn whole server rows into one chip. The core question. How will packaging materials and optical chiplet links change the physical shape of large AI computers between now and 2031? What happens. Glass substrates hold huge chiplet arrays flat while co-packaged optical chiplets link compute and shared memory directly across racks. Why it breaks. Glass cracking during manufacturing, fiber assembly yield, and strict cleanroom connector handling remain hard engineering hurdles before mass volume. Takeaway. Through 2031, glass substrates and co-packaged optical chiplets will stretch unified AI computing far beyond a single copper rack."}
+  ];
+
+  var FULL_SCRIPT = "Silicon Photonics, Chiplets & AI Interconnects from First Principles — 5-Min Audio Brief & NotebookLM Script\nReview Gate: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false\nChapters: 10 | Format: Plain-English spoken study script\n========================================================================\n\nWelcome to the spoken brief for Silicon Photonics, Chiplets & AI Interconnects from First Principles.\nThis script walks through all 10 chapters in plain English: the core question, what happens, why it breaks, and the takeaway.\n\nCHAPTER 01: Five Plain Steps Explain Why Moving Bits Across Wires Now Costs More Than Math\nModern AI chips spend far more electricity pushing data between chips and racks than doing the actual arithmetic inside silicon.\n\nWhy-Question: Why do modern AI clusters burn most of their power and time moving numbers across wires instead of multiplying them?\nWhat happens: Data moves from tiny math circuits out through chiplet bridges, copper traces, optical engines, and glass fibers across the room.\nWhy it breaks: Building faster math cores while ignoring wire energy leaves expensive silicon idle waiting for data to arrive.\nTakeaway: Moving bits across metal wires now sets the real power and speed limit of modern AI systems.\n\n------------------------------------------------------------------------\n\nCHAPTER 02: Why Giant Single Silicon Chips Hit a Hard Size and Yield Ceiling\nLithography scanners cannot print a single chip larger than one mask field, and tiny dust defects ruin giant dies much faster.\n\nWhy-Question: Why cannot chip factories simply print one dinner-plate-sized AI chip instead of wiring many smaller chips together?\nWhat happens: Scanner optics cap maximum single-die area, while random wafer defects lower the share of working giant chips.\nWhy it breaks: Pushing monolithic dies right up to the scanner limit drives steep wafer waste and leaves no room for extra memory.\nTakeaway: Scanner optics and wafer defect math force modern AI hardware to grow beyond single-piece silicon chips.\n\n------------------------------------------------------------------------\n\nCHAPTER 03: Splitting One Giant Chip Into Small Chiplets Linked Over a Silicon Bridge\nPlacing smaller compute and memory chiplets side by side on a shared silicon bridge restores giant-chip speed at much higher factory yield.\n\nWhy-Question: How do engineers wire separate small silicon tiles together closely enough that they behave like one giant unified processor?\nWhat happens: Tested compute and memory chiplets sit side by side on a fine silicon interposer or bridge inside one shared package.\nWhy it breaks: Package warping, uneven heat spread across mismatched tiles, and tight bump spacing make multi-chiplet assembly delicate and costly.\nTakeaway: Chiplets linked over fine silicon bridges break past the single-chip size wall while keeping factory yield high.\n\n------------------------------------------------------------------------\n\nCHAPTER 04: Why Copper Wires Fade Fast as Signal Speeds Climb Above Two Hundred Gigabits\nHigh-frequency electrical pulses crowd onto the thin outer skin of copper wires, turning fast signals into heat within a meter.\n\nWhy-Question: Why does a simple copper cable carry low-speed signals across a room yet lose two-hundred-gigabit signals in less than two meters?\nWhat happens: Fast electrical pulses shrink onto the copper wire skin, lose strength rapidly, and require power-hungry receiver cleanup circuits.\nWhy it breaks: Stretching high-speed copper cables beyond two meters forces thick heavy bundles, hot cleanup chips, and rising bit errors.\nTakeaway: Copper works well over short inches inside a rack, but skin-effect loss forces longer high-speed links to move to light.\n\n------------------------------------------------------------------------\n\nCHAPTER 05: Turning Electrical Bits Into Laser Light Inside Silicon Waveguides\nTiny silicon channels guide infrared laser light on a chip, switching brightness billions of times per second to encode digital bits.\n\nWhy-Question: How can an ordinary silicon chip guide a beam of laser light and stamp digital ones and zeros onto it?\nWhat happens: Steady infrared laser light enters silicon waveguides, gets switched bright or dark by voltage modulators, travels through glass fiber, and hits a detector.\nWhy it breaks: Microscopic dust, rough waveguide walls, or tiny alignment slips between chip and glass fiber leak light and weaken the link.\nTakeaway: Silicon waveguides and fast modulators turn electrical bits into infrared light that crosses entire buildings without fading.\n\n------------------------------------------------------------------------\n\nCHAPTER 06: Why Placing Light Engines Next to the Compute Chip Slashes Wattage Per Bit\nMoving optical conversion from the rack front panel right onto the chip package eliminates inches of lossy copper and cuts link power sharply.\n\nWhy-Question: Why does moving a fiber-optic module ten centimeters closer to a switch or AI chip save hundreds of watts per rack?\nWhat happens: Tiny optical engines sit millimeters from the main silicon die on one shared package, turning bits into light immediately.\nWhy it breaks: Putting optical engines directly inside the main chip package makes field replacement harder if one optical lane fails.\nTakeaway: Bringing optical engines right beside the compute die removes lossy board copper and slashes interconnect energy per bit.\n\n------------------------------------------------------------------------\n\nCHAPTER 07: Packing Dozens of Light Colors Into One Glass Fiber Without Cross-Talk\nDifferent infrared wavelengths travel down the same hair-thin glass fiber simultaneously without colliding, multiplying data capacity per strand.\n\nWhy-Question: How can one single hair-thin strand of glass carry dozens of independent high-speed data streams at the exact same instant?\nWhat happens: Separate modulators imprint data onto distinct infrared colors, combine them into one glass fiber, and separate them at the far receiver.\nWhy it breaks: If chip temperature drifts by even a few degrees, tuned silicon rings shift off their target color and drop bits.\nTakeaway: Sending many non-interfering light colors through one fiber multiplies AI interconnect capacity without multiplying glass strands.\n\n------------------------------------------------------------------------\n\nCHAPTER 08: Why Laser Heat Sensitivity Makes Optical Chips Tricky Inside Hot AI Racks\nSemiconductor lasers lose efficiency and fail rapidly near ninety-degree chips, so practical systems keep lasers cool in replaceable front modules.\n\nWhy-Question: Why do modern co-packaged optical systems keep the actual laser diodes outside the hot chip package instead of gluing them onto the processor?\nWhat happens: Cool, serviceable front-panel laser modules feed steady unmodulated infrared light over fiber into the hot optical engines beside the processor.\nWhy it breaks: Mounting lasers directly beside hot AI dies causes rapid thermal wear, higher power draw, and painful whole-package replacements.\nTakeaway: Keep optical modulators next to the hot compute chip, but keep heat-sensitive lasers cool and swappable outside the package.\n\n------------------------------------------------------------------------\n\nCHAPTER 09: Optical Circuit Switches Rewire Entire AI Clusters Without Burning Switch Power\nTiny tilting mirrors or waveguides steer whole beams of light directly between racks, cutting out electrical switch chips and their heavy wattage.\n\nWhy-Question: How can a data center reconnect thousands of AI servers on the fly without converting light back into electricity at every switch hop?\nWhat happens: Microscopic mirrors steer raw light beams straight between fibers, dynamically reshaping cluster connections without electrical conversion.\nWhy it breaks: Optical circuit switches rearrange whole links over milliseconds rather than routing single microsecond packets, so they cannot replace every packet switch.\nTakeaway: Optical circuit switches steer raw light to reshape giant AI clusters cheaply, complementing fast electrical switches inside each rack.\n\n------------------------------------------------------------------------\n\nCHAPTER 10: [3-5 Year Outlook] Co-Packaged Optics, Glass Substrates, and Optical Memory Fabrics Through 2031\nThrough 2031, flatter glass package substrates, co-packaged optical chiplets, and direct optical memory links will turn whole server rows into one chip.\n\nWhy-Question: How will packaging materials and optical chiplet links change the physical shape of large AI computers between now and 2031?\nWhat happens: Glass substrates hold huge chiplet arrays flat while co-packaged optical chiplets link compute and shared memory directly across racks.\nWhy it breaks: Glass cracking during manufacturing, fiber assembly yield, and strict cleanroom connector handling remain hard engineering hurdles before mass volume.\nTakeaway: Through 2031, glass substrates and co-packaged optical chiplets will stretch unified AI computing far beyond a single copper rack.\n\n------------------------------------------------------------------------\n\nEnd of spoken brief. Source Tracking note: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false.\n";
+
+  var playBtn = document.getElementById("s2sPlayBtn");
+  var stopBtn = document.getElementById("s2sStopBtn");
+  var copyBtn = document.getElementById("s2sCopyBtn");
+  var statusEl = document.getElementById("s2sPlayerStatus");
+  var progressEl = document.getElementById("s2sProgressFill");
+  var fallbackEl = document.getElementById("s2sFallbackNote");
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll(".s2s-speed-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".s2s-ch-card"));
+
+  var hasSpeech = (typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined");
+  var currentIndex = 0;
+  var rate = 1.0;
+  var isSpeaking = false;
+  var isPaused = false;
+  var runToken = 0;
+
+  if (!hasSpeech) {
+    fallbackEl.classList.add("is-visible");
+    playBtn.setAttribute("aria-disabled", "true");
+    statusEl.textContent = "Speech unavailable · Script ready to download or copy";
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function updateUI() {
+    var total = CHAPTERS.length;
+    for (var i = 0; i < cards.length; i++) {
+      var active = isSpeaking && i === currentIndex;
+      cards[i].classList.toggle("is-speaking", active);
+      var st = cards[i].querySelector(".s2s-ch-status");
+      if (st) {
+        st.textContent = active ? (isPaused ? "PAUSED" : "SPEAKING NOW") : "";
+      }
+    }
+    if (!hasSpeech) return;
+    if (isSpeaking) {
+      var pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressEl.style.width = pct + "%";
+      statusEl.textContent = (isPaused ? "Paused" : "Speaking") + " · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total) + " (" + rate + "x)";
+      playBtn.textContent = isPaused ? "Resume" : "Pause";
+    } else {
+      progressEl.style.width = "0%";
+      statusEl.textContent = "Ready · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total);
+      playBtn.textContent = "Listen Aloud";
+    }
+  }
+
+  function speakFrom(index) {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (index < 0 || index >= CHAPTERS.length) {
+      stopSpeech();
+      return;
+    }
+    runToken += 1;
+    var token = runToken;
+    window.speechSynthesis.cancel();
+    currentIndex = index;
+    isSpeaking = true;
+    isPaused = false;
+    updateUI();
+
+    var utt = new SpeechSynthesisUtterance(CHAPTERS[index].spoken);
+    utt.rate = rate;
+    utt.onend = function() {
+      if (token !== runToken) return;
+      if (currentIndex + 1 < CHAPTERS.length) {
+        speakFrom(currentIndex + 1);
+      } else {
+        isSpeaking = false;
+        isPaused = false;
+        currentIndex = 0;
+        updateUI();
+        statusEl.textContent = "Finished · All " + pad2(CHAPTERS.length) + " chapters spoken";
+        progressEl.style.width = "100%";
+      }
+    };
+    utt.onerror = function() {
+      if (token !== runToken) return;
+      isSpeaking = false;
+      isPaused = false;
+      updateUI();
+    };
+    window.speechSynthesis.speak(utt);
+  }
+
+  function stopSpeech() {
+    runToken += 1;
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    isPaused = false;
+    currentIndex = 0;
+    updateUI();
+  }
+
+  playBtn.addEventListener("click", function() {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (!isSpeaking) {
+      speakFrom(currentIndex);
+    } else if (!isPaused) {
+      window.speechSynthesis.pause();
+      isPaused = true;
+      updateUI();
+    } else {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      updateUI();
+    }
+  });
+
+  stopBtn.addEventListener("click", stopSpeech);
+
+  speedBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      rate = parseFloat(btn.getAttribute("data-rate")) || 1.0;
+      speedBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      if (isSpeaking && !isPaused) {
+        speakFrom(currentIndex);
+      } else {
+        updateUI();
+      }
+    });
+  });
+
+  document.querySelectorAll(".s2s-play-ch, .s2s-ch-title").forEach(function(el) {
+    el.addEventListener("click", function() {
+      var idx = parseInt(el.getAttribute("data-ch-index"), 10);
+      if (!isNaN(idx)) {
+        speakFrom(idx);
+      }
+    });
+  });
+
+  function showCopied() {
+    copyBtn.textContent = "Copied";
+    copyBtn.classList.add("s2s-pbtn-crema");
+    window.setTimeout(function() {
+      copyBtn.textContent = "Copy Full Script";
+      copyBtn.classList.remove("s2s-pbtn-crema");
+    }, 1800);
+  }
+
+  copyBtn.addEventListener("click", function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FULL_SCRIPT).then(showCopied, function() {
+        fallbackCopy();
+      });
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  function fallbackCopy() {
+    var ta = document.createElement("textarea");
+    ta.value = FULL_SCRIPT;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showCopied();
+  }
+
+  window.addEventListener("beforeunload", function() {
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  updateUI();
+})();
+</script>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>

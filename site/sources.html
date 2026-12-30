@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Silicon Photonics, Chiplets &amp; AI Interconnects from First Principles — Sources &amp; Evidence</title>
+<meta name="description" content="Four foundational interconnect pillars, eight verified published papers and engineering standards, and exact SHA-256 fingerprints of local source files."/>
+<meta property="og:title" content="Silicon Photonics, Chiplets &amp; AI Interconnects — Sources &amp; Evidence"/>
+<meta property="og:description" content="Four foundational interconnect pillars, eight verified published papers and engineering standards, and exact SHA-256 fingerprints of local source files."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Fraunces"; src:url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"Inter Tight"; src:url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+
+  :root {
+    --p2c-page:#f4ede1; --p2c-paper:#fbf8f2; --p2c-sand:#ece4d5; --p2c-line:#dccfba;
+    --p2c-ink:#211a16; --p2c-esp:#3a2e26; --p2c-esp-2:#4a3a2f; --p2c-mute:#54493f;
+    --p2c-rust:#9b4019; --p2c-peach:#e3b98f; --p2c-peach-deep:#d3a273; --p2c-tint:#f5e6d3;
+    --p2c-mid:#8f7d69; --p2c-on-dark:#f4ede1; --p2c-on-dark-mute:#c9b8a2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",system-ui,sans-serif; line-height:1.58; overflow-x:hidden; }
+  .s2s-wrap { max-width:1100px; margin:0 auto; padding:30px 24px 64px; }
+  .s2s-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .s2s-nav a { color:var(--p2c-rust); text-decoration:none; font-weight:500; }
+  .s2s-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav a.s2s-nav-active { color:var(--p2c-esp); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:3px 9px; border-radius:999px; }
+
+  .s2s-hero { padding:26px 0 22px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--p2c-rust); font-weight:500; }
+  .s2s-hero h1 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,42px); line-height:1.12; margin:10px 0 10px; color:var(--p2c-esp); }
+  .s2s-sub { font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute); margin:0 0 16px; line-height:1.42; max-width:780px; }
+
+  .src-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-top:16px; }
+  .src-stat { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:8px; padding:12px 15px; }
+  .src-stat-lbl { display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); }
+  .src-stat-val { display:block; font-family:"Fraunces",Georgia,serif; font-size:24px; color:var(--p2c-esp); line-height:1.2; margin-top:4px; font-variant-numeric:tabular-nums; }
+
+  .ev-band { background:var(--p2c-esp); color:var(--p2c-on-dark); border-radius:10px; padding:24px 26px; margin:24px 0; border:1px solid var(--p2c-esp-2); }
+  .ev-band .s2s-kicker { color:var(--p2c-peach); }
+  .ev-band h2 { font-family:"Fraunces",Georgia,serif; color:var(--p2c-on-dark); margin:6px 0 8px; font-size:23px; font-weight:400; line-height:1.22; }
+  .ev-band p { color:var(--p2c-on-dark-mute); margin:0 0 16px; font-size:15px; line-height:1.5; max-width:780px; }
+  .ev-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .ev-tile { background:var(--p2c-esp-2); border:1px solid rgba(227,185,143,0.3); border-radius:8px; padding:14px 16px; }
+  .ev-tag { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:var(--p2c-esp); background:var(--p2c-peach); padding:2px 8px; border-radius:4px; margin-bottom:8px; }
+  .ev-tile h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17px; color:var(--p2c-on-dark); margin:0 0 6px; line-height:1.25; }
+  .ev-tile small { display:block; font-size:13.5px; color:var(--p2c-on-dark-mute); line-height:1.45; }
+
+  .src-section { margin:28px 0; }
+  .src-section-head { margin-bottom:14px; }
+  .src-section-head h2 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:25px; color:var(--p2c-esp); margin:6px 0 6px; line-height:1.2; }
+  .src-section-head p { margin:0; font-size:15px; color:var(--p2c-mute); max-width:780px; }
+
+  .pillar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:14px; }
+  .pillar-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-top:3px solid var(--p2c-rust); border-radius:8px; padding:14px 16px; }
+  .pillar-card h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:17px; color:var(--p2c-esp); margin:6px 0 6px; line-height:1.25; }
+  .pillar-card p { margin:0; font-size:13.8px; color:var(--p2c-ink); line-height:1.48; }
+
+  .src-list { display:flex; flex-direction:column; gap:12px; }
+  .src-item { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:16px 18px; }
+  .src-item-head { display:flex; align-items:flex-start; gap:14px; }
+  .src-num { flex:0 0 32px; height:32px; border-radius:6px; background:var(--p2c-sand); border:1px solid var(--p2c-line); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:500; color:var(--p2c-rust); }
+  .src-item-main { flex:1 1 auto; min-width:0; }
+  .src-item-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; }
+  .src-item h3 { font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:18.5px; color:var(--p2c-esp); margin:0; line-height:1.25; }
+  .src-tag { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .src-meta { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-mute); margin:5px 0 8px; overflow-wrap:anywhere; }
+  .src-desc { margin:0; font-size:14.8px; color:var(--p2c-ink); line-height:1.5; }
+  .src-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .src-link-pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500; color:var(--p2c-rust); background:var(--p2c-tint); border:1px solid var(--p2c-line); padding:4px 10px; border-radius:6px; text-decoration:none; }
+  .src-link-pill:hover { border-color:var(--p2c-rust); text-decoration:underline; text-underline-offset:3px; }
+
+  .src-table-card { background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px; padding:18px 20px; }
+  .src-note { margin:0 0 12px; font-size:14px; color:var(--p2c-mute); }
+  .vz-tab-wrap { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+  .vz-tab { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .vz-tab th, .vz-tab td { text-align:left; padding:9px 10px; border-top:1px solid var(--p2c-line); vertical-align:middle; }
+  .vz-tab thead th { font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); background:var(--p2c-sand); border-top:none; white-space:nowrap; }
+  .col-name { min-width:220px; color:var(--p2c-ink); }
+  .col-name strong { font-weight:500; }
+  .col-group { white-space:nowrap; }
+  .src-group-pill { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-esp); background:var(--p2c-sand); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+  .col-size { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute); white-space:nowrap; }
+  .col-sha { white-space:nowrap; }
+  .sha-chip { font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--p2c-rust); background:var(--p2c-page); border:1px solid var(--p2c-line); padding:2px 7px; border-radius:4px; }
+
+  footer { margin-top:34px; padding-top:14px; border-top:1px solid var(--p2c-line); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute); line-height:1.55; }
+
+  @media (max-width:720px) {
+    .s2s-wrap { padding:20px 16px 48px; }
+    .ev-band { padding:18px 16px; }
+    .src-table-card { padding:14px 12px; }
+    .src-item-head { flex-direction:column; gap:8px; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary">
+    <span>SILICON PHOTONICS, CHIPLETS &amp; AI INTERCONNECTS</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html" class="s2s-nav-active" aria-current="page">Sources</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">SOURCES &amp; EVIDENCE LEDGER</div>
+    <h1>Silicon Photonics, Chiplets &amp; AI Interconnects from First Principles</h1>
+    <p class="s2s-sub"><em>The four foundational interconnect pillars, eight verified published papers and engineering standards, and exact SHA-256 fingerprints of local source files.</em></p>
+    <div class="src-stats">
+      <div class="src-stat"><span class="src-stat-lbl">Primary Papers &amp; Standards</span><span class="src-stat-val">8</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">SHA-256 Pinned Records</span><span class="src-stat-val">2</span></div>
+      <div class="src-stat"><span class="src-stat-lbl">Foundational Pillars</span><span class="src-stat-val">4</span></div>
+    </div>
+  </header>
+
+  <section class="ev-band" aria-label="Evidence Separation">
+    <div class="s2s-kicker">EVIDENCE SEPARATION</div>
+    <h2>Three Clear Labels Keep Facts, Local Checks, and Forecasts Apart</h2>
+    <p>Every number and claim across the overview, whitepaper, deck, interactive lab, and mastery check carries one of three plain labels so you always know where a result came from.</p>
+    <div class="ev-grid">
+      <div class="ev-tile">
+        <span class="ev-tag">[Published Paper]</span>
+        <h3>External Papers &amp; Engineering Standards</h3>
+        <small>Published circuit and optoelectronics papers, open chiplet and optical specifications, and vendor packaging briefs with institutional credits and public links.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[Local Check]</span>
+        <h3>Reproducible Calculators in This Repo</h3>
+        <small>Small browser simulators and local checks built to verify chiplet yield math, copper reach drop-off, co-packaged optical energy savings, and laser thermal wear. Never presented as external lab measurements.</small>
+      </div>
+      <div class="ev-tile">
+        <span class="ev-tag">[3–5 Year Outlook]</span>
+        <h3>Forward-Looking Packaging &amp; Optics View</h3>
+        <small>Structured 2026–2031 expectations showing where glass core substrates, co-packaged optical chiplets, and optical memory fabrics are heading, clearly marked as informed judgment rather than settled fact.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Four Foundational Pillars">
+    <div class="src-section-head">
+      <div class="s2s-kicker">FOUNDATIONAL PILLARS</div>
+      <h2>Four Pillars Anchor Chiplets, Copper Limits &amp; Silicon Photonics</h2>
+      <p>Each chapter in this guide maps directly to one of four physical engineering pillars.</p>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="s2s-kicker">PILLAR 01</div>
+        <h3>Energy Cost of Data Movement vs. Computation</h3>
+        <p>Establishing from first principles why moving bits across millimeters of on-chip wire and meters of rack copper consumes far more energy than performing arithmetic inside transistors, and why optical links win at shorter and shorter distances.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="s2s-kicker">PILLAR 02</div>
+        <h3>Reticle Limits, Yield Physics &amp; Chiplet Packaging</h3>
+        <p>Explaining why monolithic silicon dies hit a physical scanner ceiling near 858 square millimeters, how random wafer defects lower yield on giant dies, and how silicon interposers, bridges, and open die-to-die standards link smaller chiplets together.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="s2s-kicker">PILLAR 03</div>
+        <h3>Copper Signal Loss, Silicon Photonics &amp; Co-Packaged Optics</h3>
+        <p>Quantifying why electrical signals above 200 gigabits per second per lane fade rapidly in copper traces, how silicon waveguides and modulators encode bits onto laser light, why co-packaged optical engines cut watts per bit, and how multiple infrared colors share one glass fiber.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="s2s-kicker">PILLAR 04</div>
+        <h3>Laser Thermals, Optical Circuit Switching &amp; 2031 Roadmaps</h3>
+        <p>Addressing why laser diodes degrade inside hot AI racks and require external laser sources, how optical circuit switches rewire whole clusters in the light domain without electrical conversion, and how co-packaged optics, glass substrates, and optical memory links converge through 2031.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Verified Published Papers and Engineering Standards">
+    <div class="src-section-head">
+      <div class="s2s-kicker">PRIMARY ANCHORS</div>
+      <h2>Eight Verified Published Engineering References</h2>
+      <p>Peer-reviewed circuit and photonics papers, open consortium specifications, and production hardware architecture briefs cited across this guide.</p>
+    </div>
+    <div class="src-list">
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">01</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Computing's Energy Problem (and what we can do about it)</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">Mark Horowitz (Stanford University) · IEEE International Solid-State Circuits Conference (ISSCC), 2014 · Pillar 1</div>
+            <p class="src-desc">Landmark quantitative breakdown of transistor and wire energy costs in modern silicon, demonstrating that fetching data from off-chip memory or moving bits across long wires costs orders of magnitude more picojoules than performing an integer or floating-point multiply-add.</p>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">02</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Attojoule Optoelectronics for Low-Energy Information Processing and Communications</h3>
+              <span class="src-tag">Published Paper</span>
+            </div>
+            <div class="src-meta">David A. B. Miller (Stanford University) · IEEE Journal of Lightwave Technology (JLT), Vol. 35, No. 3, 2017 · Pillar 1 &amp; 3</div>
+            <p class="src-desc">Fundamental physical analysis of optical versus electrical interconnect energy, establishing why optical links bypass distance-dependent resistive and capacitive charging losses and mapping the device physics required to drive optical signaling energy down toward femtojoules and attojoules per bit.</p>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">03</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Universal Chiplet Interconnect Express (UCIe) Specification</h3>
+              <span class="src-tag">Engineering Standard</span>
+            </div>
+            <div class="src-meta">UCIe Consortium · Pillar 2</div>
+            <p class="src-desc">Open industry standard defining the physical layer, die-to-die adapter, and protocol mapping for high-density, low-energy chiplet-to-chiplet links across standard organic packages and advanced silicon interposers and bridges.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://www.uciexpress.org/" target="_blank" rel="noopener">UCIe Consortium</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">04</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>3.2T Co-Packaged Optics (CPO) Framework</h3>
+              <span class="src-tag">Engineering Standard</span>
+            </div>
+            <div class="src-meta">Optical Internetworking Forum (OIF) · Pillar 3 &amp; 4</div>
+            <p class="src-desc">Industry implementation framework specifying 3.2-terabit-per-second co-packaged optical engine modules, external laser small form-factor pluggable (ELSFP) sources, electrical-to-optical interfaces, and thermal and mechanical envelopes for data center switches and AI fabrics.</p>
+            <div class="src-links"><a class="src-link-pill" href="https://www.oiforum.com/" target="_blank" rel="noopener">Optical Internetworking Forum</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">05</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>CoWoS &amp; 3DFabric Advanced Chiplet Packaging Technical Overview</h3>
+              <span class="src-tag">Hardware Brief</span>
+            </div>
+            <div class="src-meta">Taiwan Semiconductor Manufacturing Company (TSMC) · Pillar 2 &amp; 4</div>
+            <p class="src-desc">Technical architecture for Chip-on-Wafer-on-Substrate (CoWoS-S, CoWoS-R, CoWoS-L) and 3DFabric packaging, showing how silicon interposers, local silicon interconnect bridges, and hybrid bonding connect multiple compute dies and high-bandwidth memory stacks inside one multi-reticle package.</p>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">06</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>NVLink, NVSwitch &amp; Spectrum-X Silicon Photonics Architecture</h3>
+              <span class="src-tag">Hardware Brief</span>
+            </div>
+            <div class="src-meta">NVIDIA Corporation · Pillar 3 &amp; 4</div>
+            <p class="src-desc">System-scale interconnect architecture spanning high-speed copper rack backplanes (NVLink and NVSwitch) and co-packaged silicon photonics Ethernet and InfiniBand switches (Spectrum-X Photonics), illustrating where short-reach copper ends and co-packaged optical engines take over across multi-rack AI clusters.</p>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">07</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>Bailly 51.2-Tbps Co-Packaged Optical Switch Brief</h3>
+              <span class="src-tag">Hardware Brief</span>
+            </div>
+            <div class="src-meta">Broadcom Inc. · Pillar 3 &amp; 4</div>
+            <p class="src-desc">Production architecture brief for the Bailly 51.2-terabit-per-second co-packaged optical Ethernet switch, integrating eight 6.4-terabit-per-second silicon photonics optical engines directly onto the switch substrate with external laser modules to cut optical interconnect power compared to front-panel pluggables.</p>
+          </div>
+        </div>
+      </article>
+      <article class="src-item">
+        <div class="src-item-head">
+          <span class="src-num">08</span>
+          <div class="src-item-main">
+            <div class="src-item-top">
+              <h3>TeraPHY In-Package Optical I/O Architecture</h3>
+              <span class="src-tag">Hardware Brief</span>
+            </div>
+            <div class="src-meta">Ayar Labs · Pillar 3 &amp; 4</div>
+            <p class="src-desc">Chiplet-scale optical input and output architecture combining TeraPHY silicon photonics chiplets co-packaged beside compute processors with SuperNova multi-wavelength remote laser sources, demonstrating multi-terabit-per-second multi-color optical links directly from the compute package.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="src-section" aria-label="Pinned Local Files and SHA-256 Fingerprints">
+    <div class="src-section-head">
+      <div class="s2s-kicker">LOCAL FILE FINGERPRINTS</div>
+      <h2>Pinned Local Files &amp; Exact SHA-256 Fingerprints</h2>
+      <p>Every SHA-256 fingerprint below is computed directly from the local file stored in this repository. Hover any title for the exact file path or any fingerprint for all 64 hex characters.</p>
+    </div>
+    <div class="src-table-card">
+      <p class="src-note">Anchored to the 4-pillar photonics, chiplets, and interconnects primary sources digest and manifest in <code>raw-material/primary-sources/</code>.</p>
+      <div class="vz-tab-wrap">
+        <table class="vz-tab">
+          <thead>
+            <tr>
+              <th>Pinned Local File</th>
+              <th>Archive Group</th>
+              <th>Size</th>
+              <th>Exact SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-path="raw-material/frontier-sources/photonics-chiplets-interconnects-digest.md" data-sha256="34eabf2f694a2c70410a082e836ecab4624e9d2605fdb486565f506312278755">
+              <td class="col-name" title="raw-material/frontier-sources/photonics-chiplets-interconnects-digest.md"><strong>Primary Sources Digest: Silicon Photonics, Chiplets &amp; AI Interconnects (4 Pillars, 8 References)</strong></td>
+              <td class="col-group"><span class="src-group-pill">Source Brief</span></td>
+              <td class="col-size s2s-num" title="5,523 bytes">5.4 KB</td>
+              <td class="col-sha"><code class="sha-chip" title="34eabf2f694a2c70410a082e836ecab4624e9d2605fdb486565f506312278755">34eabf2f69…12278755</code></td>
+            </tr>
+            <tr data-path="raw-material/frontier-sources/index.json" data-sha256="1b729f20f35287e54079ec1f6227db970798346df4d3faadff0bd8ccb439cad2">
+              <td class="col-name" title="raw-material/frontier-sources/index.json"><strong>Local Sources Archive Manifest (JSON)</strong></td>
+              <td class="col-group"><span class="src-group-pill">Brief Index</span></td>
+              <td class="col-size s2s-num" title="1,197 bytes">1.2 KB</td>
+              <td class="col-sha"><code class="sha-chip" title="1b729f20f35287e54079ec1f6227db970798346df4d3faadff0bd8ccb439cad2">1b729f20f3…b439cad2</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL THIRTEEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">Silicon Photonics &amp; Chiplets</span><a href="https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI Energy, Cooling &amp; Grid</a><a href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Robotics &amp; Sim-to-Real</a><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Source Tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · Local lab simulations, published reports, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>

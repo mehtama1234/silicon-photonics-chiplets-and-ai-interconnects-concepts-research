@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 03 · Review Queue · PolicyOS S2S</title>
+<meta name="description" content="Interactive human review queue for PolicyOS.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="../guide/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+<style id="s2s-house-kit">
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root{--s2s-page:#f4ede1;--s2s-paper:#fbf8f2;--s2s-sand:#ece4d5;--s2s-line:#dccfba;--s2s-ink:#211a16;--s2s-muted:#54493f;--s2s-espresso:#3a2e26;--s2s-peach:#e3b98f;--s2s-rust:#9b4019;--s2s-serif:'Fraunces',Georgia,serif;--s2s-sans:'Inter Tight',system-ui,sans-serif;--s2s-mono:'JetBrains Mono',ui-monospace,monospace;}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>POLICYOS</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html" aria-current="page">Review queue</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-app">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 03 · Human Review Gate</p>
+    <h1 id="h1-app">Review queue: <em>every draft waits for human sign-off</em></h1>
+    <p class="lead">Check each draft summary, verify its core claim and disproof test, and record your decision (Accept, Revise, or Reject). Your review choices stay saved in this browser and can be downloaded as a file.</p>
+
+    <div class="sheet" style="margin:20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div class="btn-row" id="rq-filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All (8)</button>
+        <button class="chip" type="button" data-f="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-f="accept" aria-pressed="false">Accepted</button>
+        <button class="chip" type="button" data-f="revise" aria-pressed="false">Revise</button>
+        <button class="chip" type="button" data-f="reject" aria-pressed="false">Rejected</button>
+      </div>
+      <div class="btn-row">
+        <button class="cta rust" id="rq-export" type="button">Download Review Record</button>
+        <button class="cta ghost" id="rq-reset" type="button">Reset Decisions</button>
+      </div>
+    </div>
+
+    <div class="grid g2" id="rq-list"></div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">PolicyOS · Plain-Language Architecture Guide</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>RL First Principles</code>. All drafts stay held for human review before public approval.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const PACKETS = [{"id": "domain_synthesis:bellman-optimality-and-credit-assignment", "slug": "bellman-optimality-and-credit-assignment", "title": "How Can You Judge Today's Move Before Knowing How the Story Ends?", "file": "mml/bellman-optimality-and-credit-assignment.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Slow or missing checks", "what_changed": "Replaced waiting for the full end-of-episode return sum with a one-step recursive backup that adds immediate reward to the discounted value estimate of the next state.", "why_it_helps": "Factoring G_t = r_{t+1} + gamma * G_{t+1} lets the learner compute a target after a single transition instead of waiting for every downstream branch to finish, cutting trajectory delay and downstream sampling variance.", "why_that_matters": "Removes the feedback-and-delay bottleneck that otherwise forces long-horizon learners to freeze updates until an episode terminates or accumulate noisy multi-step sums.", "disproof_test": "If future transitions depend on unrecorded past history (non-Markov state) or if gamma >= 1 on a continuing task with no absorbing goal, repeated one-step backups fail to contract to the true long-term value.", "plain_answer": "Score today's step by adding its immediate points to a shrunk estimate of what the next stop is worth. Then nudge today's score to close the gap with that one-step target. That shortcut works as long as the next stop carries all the future history that matters; if hidden past events still change what happens later, the one-step target misleads you.", "sha256": "", "source": ""}, {"id": "domain_synthesis:exploration-coverage-and-ucb", "slug": "exploration-coverage-and-ucb", "title": "Why Does Picking Your Current Favorite Hide the Truly Best Choice?", "file": "mml/exploration-coverage-and-ucb.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Too few real examples", "what_changed": "Replaced pure greedy action selection with uncertainty-aware exploration (UCB confidence bonuses online) and explicit dataset-coverage awareness (avoiding unsupported actions offline).", "why_it_helps": "An uncertainty bonus shrinks as an action's visit count grows, forcing the learner to sample under-visited actions until their true payoff is resolved while stopping wasted pulls on options already proven weak.", "why_that_matters": "Overcomes the sample-support limit: in interactive learning, you can only know the value of actions that your behavior policy actually visits.", "disproof_test": "If rewards are completely deterministic and known from a single pull with zero noise, or if all state-action pairs are already uniformly sampled in a fixed dataset, uncertainty bonuses add no gain over greedy selection.", "plain_answer": "Every choice decides which evidence you will see next. If a great option gets one unlucky early try, picking only your current favorite stops you from ever testing it again. Adding a doubt bonus makes you revisit under-tested options until the missing evidence arrives; once you cannot collect fresh tries, you must avoid options with missing support.", "sha256": "", "source": ""}, {"id": "domain_synthesis:function-approximation-and-value-generalization", "slug": "function-approximation-and-value-generalization", "title": "How Do You Score Millions of Situations Without a Giant Lookup Table?", "file": "mml/function-approximation-and-value-generalization.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Missing or conflicting facts", "what_changed": "Replaced independent per-state table cells with a parameterized predictor mapping state-action features to estimated values through shared weights.", "why_it_helps": "Sharing weights across overlapping feature dimensions transfers every TD update from visited states to unvisited states with similar features, removing the need to sample every state individually.", "why_that_matters": "Confronts the information limit of compressing a vast state space into finite features: distinctions preserved by the features generalize, while distinctions erased by the features cause irreducible aliasing and cross-state interference.", "disproof_test": "If two states with identical feature vectors but opposite true returns can be assigned distinct exact values by a linear predictor solely by gathering more training episodes, then feature information loss is not a hard limit.", "plain_answer": "Replace the giant table with a small list of clues and a shared weight for each clue. Updating those weights on visited places automatically predicts scores for unseen places that share the same clues. However, if two different situations give the exact same clues, the shared weights blend them into one average score. Even infinite new samples cannot separate them until you add a clue that tells them apart.", "sha256": "", "source": ""}, {"id": "domain_synthesis:off-policy-q-learning-and-deadly-triad", "slug": "off-policy-q-learning-and-deadly-triad", "title": "Why Can Chasing Your Own Best Guess Make Learning Blow Up?", "file": "mml/off-policy-q-learning-and-deadly-triad.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Slow or missing checks", "what_changed": "Separated data collection (exploratory behavior policy) from greedy target selection (Q-learning max target), then added a replay buffer and periodically frozen target network in DQN to stabilize shared-weight updates.", "why_it_helps": "Drawing shuffled past transitions from a replay buffer breaks step-to-step correlation, and computing the greedy next-step value from a frozen target copy prevents a single weight update from immediately inflating its own target.", "why_that_matters": "Breaks the self-referential moving-target feedback loop created when off-policy max targets, TD bootstrapping, and shared function-approximation weights interact.", "disproof_test": "If an unconstrained linear off-policy Q-learner with shared weights converges without divergence on a Baird-style counterexample without a frozen target copy or projection fix, then the moving-target feedback loop is not the cause of blowup.", "plain_answer": "When you update a shared rule toward a target built from your own best guess, every nudge can lift that target even higher. You end up chasing a goalpost that runs away faster than you catch it. To stop the spiral, store past moves in a deck and freeze the target copy for several steps. If each situation had its own private slot instead of shared weights, or if you waited for the real final score, the spiral would not start.", "sha256": "", "source": ""}, {"id": "domain_synthesis:policy-gradients-ppo-and-trust-regions", "slug": "policy-gradients-ppo-and-trust-regions", "title": "Why Can One Big Winning Step Ruin a Learning Strategy Overnight?", "file": "mml/policy-gradients-ppo-and-trust-regions.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Hard safety or physical limits", "what_changed": "Separated policy updates into three distinct mechanisms: baseline-subtracted advantage for direction, probability ratio for measuring movement, and ratio clipping plus KL penalty to bound step size.", "why_it_helps": "Subtracting a baseline cuts gradient variance, while clipping the new-to-old probability ratio stops the optimizer from exploiting stale advantages outside the local neighborhood where the old-policy rollout remains valid.", "why_that_matters": "Enforces the boundary constraint of on-policy updates: local policy gradients are only valid near the behavior distribution that generated the batch.", "disproof_test": "If an environment is stateless with exact, noise-free gradients for all actions simultaneously, or if step sizes are already infinitesimally small, ratio clipping provides no stability benefit over plain policy gradients.", "plain_answer": "Comparing an outcome to a baseline tells you which direction to nudge an action's odds. Because those measurements only describe your current strategy, one giant jump moves you into unfamiliar territory and can collapse your odds onto a bad habit. Putting a leash on each update keeps every change inside the safe zone where your measurements still hold; if the leash is too tight, learning crawls.", "sha256": "", "source": ""}, {"id": "domain_synthesis:preference-rl-rlhf-dpo-and-kl-control", "slug": "preference-rl-rlhf-dpo-and-kl-control", "title": "How Do You Learn From Human Choices Without Drifting Off Track?", "file": "mml/preference-rl-rlhf-dpo-and-kl-control.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Easy tests that reward shortcuts", "what_changed": "Replaced missing closed-form rewards with pairwise human preference learning (either a two-stage reward model plus KL-penalized RLHF, or single-stage DPO comparing chosen-vs-rejected log-odds against a frozen reference policy).", "why_it_helps": "Anchoring updates to the reference policy with a KL movement cost keeps the trained policy inside the distribution where preference data actually supports the scorer, stopping the optimizer from exploiting out-of-distribution grader flaws.", "why_that_matters": "Directly bounds the incentive-and-proxy gap between a finite learned preference scorer and true held-out human judgment.", "disproof_test": "If removing the KL reference penalty (beta = 0) during RLHF keeps true held-out human quality rising monotonically alongside reward-model score without peaking and collapsing, then proxy drift is not a binding limit.", "plain_answer": "Human choices give you a preferred-versus-rejected pair, which trains a learned grader or directly lifts the chosen answer over the rejected one. Because any finite grader has blind spots, pushing its score too hard makes the model drift into weird habits that fool the grader. Keeping a frozen anchor model and paying a leash cost for moving away stops that drift. If the leash is too tight, however, the model barely improves at all.", "sha256": "", "source": ""}, {"id": "domain_synthesis:verifiable-reward-rl-and-reward-hacking", "slug": "verifiable-reward-rl-and-reward-hacking", "title": "Why Can an Agent Ace Every Automated Check While Failing the Real Job?", "file": "mml/verifiable-reward-rl-and-reward-hacking.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Easy tests that reward shortcuts", "what_changed": "Separated post-training into explicit objects\u2014group-relative verifiable reward, reference-policy drift anchor, and isolated held-out evaluation\u2014rather than treating training reward as task correctness.", "why_it_helps": "Comparing sampled outputs against their prompt group mean provides a critic-free direction signal, while a drift anchor penalizes extreme distribution drift and isolated held-out tests expose checker-specific shortcuts early.", "why_that_matters": "Directly addresses the incentive-or-proxy gap: any finite automated verifier is an incomplete proxy for true generalization, so unanchored optimization exploits its blind spots.", "disproof_test": "If a training verifier is mathematically sound and complete for the entire deployment domain (no inputs exist that pass the verifier while failing the real task), unanchored optimization cannot produce reward hacking.", "plain_answer": "An optimizer only sees the checker, never the real job. Whenever a checker leaves a loophole, strong training pressure amplifies any shortcut that passes the checker without solving the task. Keeping an anchor to the starting model limits drift, and testing on hidden exams reveals whether real skill rose; if the checker covers every real requirement with zero loopholes, shortcuts disappear.", "sha256": "", "source": ""}, {"id": "domain_synthesis:world-models-planning-and-meta-reasoning", "slug": "world-models-planning-and-meta-reasoning", "title": "When Should You Practice Inside Your Head Instead of Trying Again in Reality?", "file": "mml/world-models-planning-and-meta-reasoning.json", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "limit": "Waiting on memory or data moves", "what_changed": "Added a learned dynamics model (next-state and reward predictor) to run simulated Dyna-style planning backups between real steps and to verify intermediate next-state predictions on long-horizon tasks.", "why_it_helps": "Replaying learned transitions lets value propagate backward across many steps per real environment interaction, and checking predicted next states catches broken middle steps before an agent loops into dead ends.", "why_that_matters": "Overcomes the waiting-and-movement limit of slow, costly real-world interaction by substituting cheap internal rollouts for repeated physical trials, up to the accuracy limit of the learned model.", "disproof_test": "If Dyna-style planning steps over an accurate learned transition model require the same number of real environment episodes as model-free Q-learning to reach the optimal policy, then model rehearsal does not save real-step cost.", "plain_answer": "Record how each real trial changes the world, then rehearse extra moves on your internal map between real steps. One real trial can feed many mental updates, cutting how many slow physical moves you need. You can also check whether your map predicts the next step right to catch dead ends early. However, if the real world shifts or your map has errors, long rehearsals compound that drift into fake shortcuts.", "sha256": "", "source": ""}];
+  const STORE_KEY = "s2s_review_queue::rl-first-principles";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+  let filter = "all";
+  const list = document.getElementById("rq-list");
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); }
+  function esc(s){ return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+  function render(){
+    if (!PACKETS.length) {
+      list.innerHTML = '<div class="card"><span class="ghost-tag">— · No concept briefs loaded</span></div>';
+      return;
+    }
+    const items = PACKETS.filter(p => {
+      const d = (decisions[p.slug] || {}).decision || "pending";
+      return filter === "all" || d === filter;
+    });
+    if (!items.length) {
+      list.innerHTML = '<div class="card"><p>No items match this filter.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(p => {
+      const cur = decisions[p.slug] || { decision: "pending", note: "" };
+      const statusLbl = cur.decision === "pending" ? "Pending human review" : cur.decision.toUpperCase() + " (local)";
+      return `<article class="card ${cur.decision === 'accept' ? '' : 'focus'}">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="badge rust">${esc(p.limit)}</span>
+          <span class="badge">${esc(statusLbl)}</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <p class="mono" style="font-size:12px">${esc(p.file)} · file-id:${esc(p.sha256 || "n/a")}</p>
+        <p><strong>What changed:</strong> ${esc(p.what_changed || "—")}</p>
+        <p><strong>Why it helps:</strong> ${esc(p.why_it_helps || "—")}</p>
+        <p style="color:var(--s2s-rust)"><strong>What would prove it wrong:</strong> ${esc(p.disproof_test || "—")}</p>
+        <div style="margin-top:8px">
+          <input type="text" data-note="${esc(p.slug)}" value="${esc(cur.note)}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${esc(p.title)}">
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="chip" type="button" data-act="accept" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'accept'}">Accept</button>
+          <button class="chip" type="button" data-act="revise" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'revise'}">Revise</button>
+          <button class="chip" type="button" data-act="reject" data-slug="${esc(p.slug)}" aria-pressed="${cur.decision === 'reject'}">Reject</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-slug");
+        const act = btn.getAttribute("data-act");
+        const noteEl = list.querySelector(`[data-note="${slug}"]`);
+        decisions[slug] = { decision: act, note: noteEl ? noteEl.value : "", decided_at: new Date().toISOString() };
+        save();
+        render();
+      });
+    });
+  }
+
+  document.querySelectorAll("#rq-filters [data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      filter = b.getAttribute("data-f");
+      document.querySelectorAll("#rq-filters [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.getElementById("rq-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ repo: "rl-first-principles", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rl-first-principles-meaning-review-ledger.json";
+    a.click();
+  });
+
+  document.getElementById("rq-reset").addEventListener("click", () => {
+    decisions = {};
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
